@@ -354,7 +354,7 @@ function Billet({ intention, circuit, lieuxLien = [], evenement = null }: { inte
     piege: "",
     duree: 0,
   };
-  const manque = manques(demande);
+  const manque = manques(demande, conciergerie);
   const prenom = c.nom.trim().split(/\s+/)[0] ?? "";
   const rep = (x: Partial<Brouillon["reponses"]>) => setB((v) => ({ ...v, reponses: { ...v.reponses, ...x } }));
   const champ = (x: Partial<ChampsDevis>) => setB((v) => ({ ...v, champs: { ...v.champs, ...x } }));

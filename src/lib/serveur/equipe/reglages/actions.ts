@@ -359,7 +359,7 @@ export async function enregistrerModeEco(brut: unknown): Promise<RetourReg> {
 // ---------- profil du compte connecté ----------
 
 export async function enregistrerProfil(brut: unknown): Promise<RetourReg> {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) return { erreur: "refuse" };
   const lu = lireProfil(brut);
   if (!lu.ok) return { erreur: "champs", champs: lu.champs };
@@ -377,7 +377,7 @@ async function fermerAutres(s: Session) {
 /** Nouveau mot de passe : l'actuel est vérifié par Supabase Auth (essai compté avec ceux de la connexion : 5 échecs en
  * 15 min verrouillent), puis les autres sessions du compte sont fermées. Aucun mot de passe n'est renvoyé ni journalisé. */
 export async function changerMotDePasseProfil(brut: unknown): Promise<RetourReg> {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) return { erreur: "refuse" };
   const p = await lireCompte({ id: s.profilId });
   if (!p) return { erreur: "panne" };
@@ -405,7 +405,7 @@ export async function changerMotDePasseProfil(brut: unknown): Promise<RetourReg>
 
 /** Ferme une autre session du compte connecté (jamais celle d'un autre compte : le filtre profil_id est posé ici). */
 export async function fermerSessionProfil(id: unknown): Promise<RetourReg> {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) return { erreur: "refuse" };
   if (typeof id !== "string" || !UUID.test(id)) return { erreur: "champs" };
   if (id === s.id) return { erreur: "courant" };
@@ -418,7 +418,7 @@ export async function fermerSessionProfil(id: unknown): Promise<RetourReg> {
 }
 
 export async function fermerAutresSessions(): Promise<RetourReg> {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) return { erreur: "refuse" };
   const n = await fermerAutres(s);
   if (n === null) return { erreur: "panne" };

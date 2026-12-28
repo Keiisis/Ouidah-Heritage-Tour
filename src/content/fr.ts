@@ -72,7 +72,14 @@ export const nav = {
     },
     { label: "Circuits", href: SECTIONS.circuits },
     { label: "Agenda", href: SECTIONS.agenda },
-    { label: "Conciergerie", href: SECTIONS.conciergerie },
+    {
+      label: "Services",
+      href: "#services",
+      sous: [
+        { label: "Conciergerie", href: SECTIONS.conciergerie },
+        { label: "Consultation du Fa", href: "/consultation-du-fa" },
+      ],
+    },
     { label: "Boutique", href: "/boutique", boutique: true },
     { label: "Blog", href: "/blog", blog: true },
     {
@@ -523,8 +530,8 @@ export const conciergeIntro = {
   aucunService: "Choisissez un service",
   note: "Nous revenons vers vous avec un devis détaillé.",
   demande: "Votre demande",
-  ensuite: (s: string) => `Ensuite : ${s.toLowerCase()}`,
-  retour: (s: string) => `Retour : ${s.toLowerCase()}`,
+  ensuite: (s: string) => `Ensuite : ${s.charAt(0).toLowerCase() + s.slice(1)}`,
+  retour: (s: string) => `Retour : ${s.charAt(0).toLowerCase() + s.slice(1)}`,
   rien: "Rien de réglé pour l'instant.",
   regles: (n: number, total: number) => `${n} réglé${n > 1 ? "s" : ""} sur ${total}.`,
   reste: (liste: string[]) => ` Reste : ${liste.join(", ")}.`,
@@ -554,6 +561,11 @@ export const conciergerie: QuestionConciergerie[] = [
   { id: "vehicule", court: "Véhicule", nom: "Véhicule.", question: "Avec ou sans chauffeur ?", moment: "Les jours suivants", lead: "Pour rejoindre la plage par la route des Pêches, Ganvié ou Abomey à votre rythme.", leadReleve: null, objet: "vehicule",
     photo: { src: "/ouidah/route-des-peches.jpg", alt: "La route des Pêches, bordée de lampadaires, entre lagune et océan" }, credit: "Fawaz.tairou, Wikimedia Commons, CC BY-SA 4.0",
     options: [{ label: "Avec chauffeur", detail: null, releve: null, phrase: "un véhicule avec chauffeur" }, { label: "Sans chauffeur", detail: null, releve: null, phrase: "un véhicule sans chauffeur" }, AUCUN] },
+  // service payant : prix, déroulé et rencontre avec le Pape du Vodoun sur sa page (content/service-fa.ts), mêmes « id » d'options
+  { id: "fa", court: "Consultation du Fa", nom: "Consultation du Fa.", question: "Qui rencontrer ?", moment: "Sur rendez-vous", lead: "Un prêtre du Fa lit le signe qui répond à votre question.", leadReleve: null, multi: true, objet: "fa",
+    photo: { src: "/fa/gestes-plateau.webp", alt: "Un prêtre du Fa au-dessus d'un plateau où des signes sont tracés dans la poudre" }, credit: "Cargostperes, Wikimedia Commons, CC0",
+    lien: { label: "Comment se passe une consultation", href: "/consultation-du-fa" },
+    options: [{ id: "consultation", label: "Consultation", detail: "Votre question, votre signe", releve: null, phrase: "une consultation du Fa" }, { id: "pretre", label: "Prêtre du Fa", detail: "Une conversation", releve: null, phrase: "la rencontre avec un prêtre du Fa" }, { id: "pape", label: "Pape du Vodoun", detail: "Selon son accord", releve: null, phrase: "la rencontre avec le Pape du Vodoun, selon son accord" }, { ...AUCUN, id: "aucun" }] },
 ];
 
 export const testimonials: Temoignage[] = []; // avis réels uniquement : la section n'apparaît pas tant qu'il n'y en a aucun
@@ -684,7 +696,7 @@ export const footer = {
   coucher: (heure: string, passe: boolean) => (passe ? `Le soleil s'est couché à ${heure}` : `Coucher du soleil à ${heure}`),
   columns: [
     { title: "Découvrir", links: [{ label: "Lieux à voir", href: SECTIONS.lieux }, { label: "10 raisons de venir", href: SECTIONS.raisons }, { label: "Histoire", href: "/ouidah/histoire" }, { label: "Blog", href: "/blog", blog: true }] },
-    { title: "Voyager", links: [{ label: "Circuits", href: SECTIONS.circuits }, { label: "Agenda", href: SECTIONS.agenda }, { label: "Conciergerie", href: SECTIONS.conciergerie }, { label: "Préparer mon voyage", href: SECTIONS.preparer }, { label: "Créer mon voyage", href: DEVIS.voyage }, { label: "Groupes et professionnels", href: DEVIS.groupe }, { label: "Prendre rendez-vous", href: "/rendez-vous" }] },
+    { title: "Voyager", links: [{ label: "Circuits", href: SECTIONS.circuits }, { label: "Agenda", href: SECTIONS.agenda }, { label: "Conciergerie", href: SECTIONS.conciergerie }, { label: "Consultation du Fa", href: "/consultation-du-fa" }, { label: "Préparer mon voyage", href: SECTIONS.preparer }, { label: "Créer mon voyage", href: DEVIS.voyage }, { label: "Groupes et professionnels", href: DEVIS.groupe }, { label: "Prendre rendez-vous", href: "/rendez-vous" }] },
     { title: "Acheter", boutique: true, links: [{ label: "Boutique", href: "/boutique" }, { label: "Livraison et retours", href: "/conditions-generales-de-vente#livraison" }] },
     { title: "L'agence", links: [{ label: "Qui sommes-nous", href: adresseAgence() }, { label: "Nos engagements", href: SECTIONS.engagements }, { label: "Nous écrire", href: DEVIS.question }] },
   ] satisfies { title: string; links: Lien[]; boutique?: true }[],

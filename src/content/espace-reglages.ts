@@ -213,7 +213,7 @@ export const reglages = {
     modeles: {
       "auto-billets": "Billets payés", "auto-demande": "Demande reçue", "auto-devis-pret": "Devis prêt", "auto-boutique": "Commande reçue", "auto-lettre": "Inscription à la lettre",
       "auto-code": "Code de connexion", "auto-relance": "Relance de facture", "auto-rdv": "Rendez-vous confirmé", "auto-rdv-annule": "Rendez-vous annulé", "auto-recu": "Paiement reçu",
-      "auto-signature": "Devis signé", "auto-assistant": "Message transmis à l’équipe", "auto-lien": "Lien de paiement", donnees: "Accès à mes données", facture: "Facture",
+      "auto-signature": "Devis signé", "auto-assistant": "Message transmis à l’équipe", "auto-lien": "Lien de paiement", "auto-pass": "Pass Ouidah", donnees: "Accès à mes données", facture: "Facture",
       "avis-demande": "Avis : nouvelle demande", "avis-commande": "Avis : nouvelle commande", "avis-paiement": "Avis : paiement reçu", "avis-signature": "Avis : devis signé", "avis-rdv": "Avis : rendez-vous",
       "avis-assistant": "Avis : conversation sans agent", "avis-relance": "Avis : relance envoyée", "avis-test": "Avis de test", "copie-envoyes": "Copie dans « Envoyés »", autre: "Autre e-mail",
     } as Record<string, string>,

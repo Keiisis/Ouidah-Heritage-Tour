@@ -1,5 +1,7 @@
 import { conciergerie, destinations, devisPage as T, nav, tenReasons, tours } from "@/content/fr";
 import PAYS from "@/content/pays.json";
+import type { QuestionConciergerie } from "@/content/types";
+import { libelleOption, servicesDemandes } from "./conciergerie";
 
 // Demande envoyée par /devis : le dossier de voyage (composé sur l'accueil) et les réponses de la page. Même contrat côté
 // navigateur (ce qui manque encore) et côté serveur (tout est revérifié : rien de ce qui vient de l'appareil n'est cru).
@@ -14,16 +16,19 @@ export const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 export const INTENTIONS: Intention[] = ["voyage", "groupe", "question"];
 const CODES_PAYS = new Set<string>(PAYS);
 const DEFAUTS = { conciergerie, destinations, devisPage: T, nav, tenReasons, tours };
-export type ContenuDemande = typeof DEFAUTS;
+/** `traductions` : la conciergerie dans les autres langues, pour reconnaître les réponses d'une page traduite. */
+export type ContenuDemande = typeof DEFAUTS & { traductions?: QuestionConciergerie[][] };
 
 /** Ce qui manque encore, dans l'ordre de la page (clés de devisPage.talon.noms). */
-export function manques(d: Pick<Demande, "intention" | "circuit" | "dossier" | "reponses" | "champs" | "consentement">): string[] {
+export function manques(d: Pick<Demande, "intention" | "circuit" | "dossier" | "reponses" | "champs" | "consentement">, Q: QuestionConciergerie[] = conciergerie): string[] {
   const m: string[] = [];
   const r = d.reponses;
   if (d.intention !== "question") {
     if (!d.dossier.sejour && !r.conseilDates) m.push("dates");
-    // groupe : « dites-nous qui vient, nous composons le séjour » ; les lieux restent facultatifs
-    if (d.intention !== "groupe" && !d.dossier.lieux.length && !d.circuit && !r.conseilLieux) m.push("lieux");
+    // groupe : « dites-nous qui vient, nous composons le séjour » ; les lieux restent facultatifs. Consultation du Fa :
+    // la rencontre est déjà la visite
+    const rencontre = servicesDemandes(d.dossier.services, Q).some((q) => q.id === "fa");
+    if (d.intention !== "groupe" && !rencontre && !d.dossier.lieux.length && !d.circuit && !r.conseilLieux) m.push("lieux");
     if (!r.qui) m.push("qui");
     if (!r.pays) m.push("pays");
   }
@@ -57,7 +62,7 @@ export function nettoyer(corps: unknown, releve: Set<string>, aujourdhui: number
   const sv = objet(d.services);
   for (const q of conciergerie) {
     const v = sv[q.id];
-    const ok = Array.isArray(v) ? [...new Set(v.filter((l): l is string => typeof l === "string" && q.options.some((o) => o.label === l)))] : [];
+    const ok = Array.isArray(v) ? [...new Set(v.flatMap((l) => libelleOption(q, l, contenu.traductions) ?? []))] : [];
     if (ok.length) services[q.id] = q.multi ? ok : ok.slice(0, 1);
   }
   const adultes = entier(r.adultes, 0, LIMITES.personnes) ?? 0, enfants = entier(r.enfants, 0, LIMITES.personnes) ?? 0;

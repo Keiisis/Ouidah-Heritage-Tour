@@ -8,6 +8,16 @@ export const CLE_CONCIERGERIE = "oht-conciergerie";
 
 export const passe = (q: QuestionConciergerie, v: string[]) => v.some((l) => q.options.find((o) => o.label === l)?.passe);
 
+/** Libellé d'une réponse dans la langue de `q`. Une réponse gardée ou envoyée depuis une autre langue du site porte le
+ * libellé de cette langue : l'option se retrouve au même rang dans `autres` (les traductions suivent l'ordre du français). */
+export function libelleOption(q: QuestionConciergerie, libelle: unknown, autres: QuestionConciergerie[][] = []): string | null {
+  for (const Q of [[q], ...autres]) {
+    const i = Q.find((x) => x.id === q.id)?.options.findIndex((o) => o.label === libelle) ?? -1;
+    if (i >= 0) return q.options[i]?.label ?? null;
+  }
+  return null;
+}
+
 /** Réponses connues du contenu seulement (une option retirée dans l'admin disparaît). */
 export function lireConciergerie(brut: string | null, Q = CONCIERGERIE): { reponses: Reponses; rang: number } {
   const reponses: Reponses = {};

@@ -1,6 +1,7 @@
 import { lireContenu } from "@/lib/contenu";
 import { servicesDemandes } from "@/lib/conciergerie";
 import { jourOuidah } from "@/lib/jours";
+import { LANGUES } from "@/lib/langue";
 import { EMAIL, manques, nettoyer } from "@/lib/demande";
 import { adresseSuivi } from "@/lib/suivi";
 import { lireBilletsEnvoyes, tarif } from "@/lib/reservation";
@@ -35,17 +36,18 @@ export async function POST(req: Request) {
   if (corps === null) return reponse({ erreur: "illisible" }, 400);
   const c = corps as Record<string, unknown>;
   const aujourdhui = jourOuidah(Date.now());
-  const [evenements, releve, conciergerie, destinations, devisPage, nav, tenReasons, tours] = await Promise.all([
+  const [evenements, releve, conciergerie, destinations, devisPage, nav, tenReasons, tours, traductions] = await Promise.all([
     lireContenu("fr.evenements"), lireContenu("lieux-ouidah"), lireContenu("fr.conciergerie"), lireContenu("fr.destinations"),
     lireContenu("fr.devisPage"), lireContenu("fr.nav"), lireContenu("fr.tenReasons"), lireContenu("fr.tours"),
+    Promise.all(LANGUES.map((l) => lireContenu("fr.conciergerie", l))),
   ]);
   const contenu = { conciergerie, destinations, devisPage, nav, tenReasons, tours };
-  const d = nettoyer(corps, new Set(releve.lieux.map((l) => `r:${l.slug}`)), aujourdhui, contenu);
+  const d = nettoyer(corps, new Set(releve.lieux.map((l) => `r:${l.slug}`)), aujourdhui, { ...contenu, traductions });
   if (d.piege || d.duree < DUREE_MIN) return reponse({ erreur: "refus" }, 400);
 
   // talon de l'Agenda : réservation rapide, seuls le nom, l'e-mail et l'accord sont exigés ; le conseiller complète
   const talon = c.origine === "talon";
-  const manque = talon ? (["nom", "email", "consentement"] as const).filter((k) => (k === "nom" ? !d.champs.nom : k === "email" ? !EMAIL.test(d.champs.email) : !d.consentement)) : manques(d);
+  const manque = talon ? (["nom", "email", "consentement"] as const).filter((k) => (k === "nom" ? !d.champs.nom : k === "email" ? !EMAIL.test(d.champs.email) : !d.consentement)) : manques(d, conciergerie);
   if (manque.length) return reponse({ erreur: "incomplet", manques: manque }, 400);
 
   const billets = lireBilletsEnvoyes(c.billets, evenements);

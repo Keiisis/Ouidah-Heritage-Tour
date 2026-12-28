@@ -8,7 +8,7 @@ import { exact, sansSensible } from "./regles";
 // Droits d'une personne (accès, effacement ; APDP et RGPD), lot « securite ». Tout part de son adresse e-mail, comparée
 // sans tenir compte de la casse : demandes (et leurs devis, moments, documents, liens, factures, paiements), fiche client,
 // e-mails envoyés, abonnement à la lettre, réservations, commandes boutique, conversations de l'assistant (par l'adresse
-// laissée ou par une de ses demandes ; messages en cascade). Admin seulement (relu ici).
+// laissée ou par une de ses demandes ; messages en cascade), pass Ouidah. Admin seulement (relu ici).
 // Conservé (obligation comptable) : factures et avoirs, paiements manuels, liens payés, réservations payées ou entrées,
 // commandes remises ou payées, et les demandes et devis qui s'y rattachent (clés étrangères « restrict »). De ces
 // demandes gardées, le message libre, la note de l'équipe et le WhatsApp sont vidés. Tout le reste est supprimé
@@ -35,6 +35,7 @@ export type Trouve = {
   candidatures: Id[];
   courriels_recus: Id[];
   conversations: Id[];
+  passes: Id[];
 };
 export type Apercu = Record<string, { n: number; gardes: number }>;
 
@@ -74,7 +75,7 @@ async function liees<T>(ids: string[], chemin: (filtre: string) => string): Prom
 export async function chercher(email: string): Promise<Trouve | null> {
   if (!(await exigerRole("admins"))) return null;
   const e = exact(email);
-  const [demandes, clients, courriels, abonnes, reservations, commandes, rendez_vous, candidatures, courriels_recus, convAdresse] = await Promise.all([
+  const [demandes, clients, courriels, abonnes, reservations, commandes, rendez_vous, candidatures, courriels_recus, convAdresse, passes] = await Promise.all([
     lire<Demande>(`demandes?select=id,statut&email=ilike.${e}&limit=500`),
     lire<Id>(`clients?select=id&email=eq.${encodeURIComponent(email)}&limit=10`),
     lire<Id>(`courriels_envoyes?select=id&destinataire=ilike.${e}&limit=2000`),
@@ -85,8 +86,9 @@ export async function chercher(email: string): Promise<Trouve | null> {
     lire<Id>(`candidatures_partenaires?select=id&email=eq.${encodeURIComponent(email)}`),
     lire<Id>(`courriels_recus?select=id&expediteur=ilike.${e}`),
     lire<Id>(`conversations?select=id&contact_email=ilike.${e}`),
+    lire<Id>(`passes?select=id&email=ilike.${e}`),
   ]);
-  if (!demandes || !clients || !courriels || !abonnes || !reservations || !commandes || !rendez_vous || !candidatures || !courriels_recus || !convAdresse) return null;
+  if (!demandes || !clients || !courriels || !abonnes || !reservations || !commandes || !rendez_vous || !candidatures || !courriels_recus || !convAdresse || !passes) return null;
   const dIds = demandes.map((d) => d.id);
   const [devis, moments, documents, factures, liens, resasLiees, convDemandes] = await Promise.all([
     liees<Id & { demande_id: string }>(dIds, ids => `devis?select=id,demande_id&demande_id=in.${ids}`),
@@ -134,6 +136,7 @@ export async function chercher(email: string): Promise<Trouve | null> {
     commandes: commandes.map((c) => ({ ...c, garde: c.statut === "remise" || payes.has(c.id) })),
     rendez_vous, candidatures, courriels_recus,
     conversations: [...new Map([...convAdresse, ...convDemandes].map((c) => [c.id, c])).values()],
+    passes,
   };
 }
 
@@ -157,6 +160,7 @@ export function apercu(t: Trouve): Apercu {
     candidatures: { n: t.candidatures.length, gardes: 0 },
     courriels_recus: { n: t.courriels_recus.length, gardes: 0 },
     conversations: { n: t.conversations.length, gardes: 0 },
+    passes: { n: t.passes.length, gardes: 0 },
   };
 }
 
@@ -182,6 +186,7 @@ export async function exporter(email: string, t: Trouve): Promise<Record<string,
     ["candidatures", extraire(t.candidatures, ids => `candidatures_partenaires?select=id,cree_le,nom,email,telephone,organisation,activite,ville,site,message,langue,statut&id=in.${ids}`)],
     ["courriels_recus", extraire(t.courriels_recus, ids => `courriels_recus?select=recu_le,expediteur,nom,objet,texte,pieces&id=in.${ids}`)],
     ["conversations", extraire(t.conversations, ids => `conversations?select=id,cree_le,langue,mode,resume,contact_nom,contact_email,contact_whatsapp,contact_accord_le,demande_id,messages:conversation_messages(cree_le,auteur,texte)&id=in.${ids}`)],
+    ["passes", extraire(t.passes, ids => `passes?select=id,cree_le,prenom,nom,telephone,email,pays,langue,code,choix,offres_le,accueilli_le&id=in.${ids}`)],
   ];
   const r = await Promise.all(parts.map(([, promesse]) => promesse));
   if (r.some((x) => !x)) return null;
@@ -228,6 +233,7 @@ export async function effacerTout(t: Trouve): Promise<{ efface: number; garde: n
     ...[...lots(t.clients.map(c => c.id))].map(ids => `clients?id=in.${ids}&select=id`),
     ...[...lots(t.courriels.map(c => c.id))].map(ids => `courriels_envoyes?id=in.${ids}&select=id`),
     ...[...lots(t.abonnes.map(c => c.id))].map(ids => `abonnes_lettre?id=in.${ids}&select=id`),
+    ...[...lots(t.passes.map(c => c.id))].map(ids => `passes?id=in.${ids}&select=id`),
     ...t.commandes.filter((c) => !c.garde).map((c) => `liens_paiement?commande_id=eq.${c.id}&paye_le=is.null&select=id`),
     ...t.commandes.filter((c) => !c.garde).map((c) => `boutique_commandes?id=eq.${c.id}&statut=neq.remise&select=id`),
   ];

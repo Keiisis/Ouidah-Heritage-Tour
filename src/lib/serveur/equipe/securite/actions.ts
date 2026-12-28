@@ -111,7 +111,7 @@ export async function revoquerSessionsDe(profilId: unknown): Promise<RetourSec> 
 
 // ---------- droits d'un agent ----------
 
-/** Les 5 droits d'un agent, enregistrés tous (vrai ou faux). Un admin a tous les droits : son profil n'est pas touché. */
+/** Tous les droits d'un agent, enregistrés tous (vrai ou faux). Un admin a tous les droits : son profil n'est pas touché. */
 export async function changerDroits(id: unknown, brut: unknown): Promise<RetourSec> {
   const s = await admin();
   if (!s) return { erreur: "refuse" };

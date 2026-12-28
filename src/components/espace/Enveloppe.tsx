@@ -4,7 +4,7 @@ import type { Role } from "@/content/equipe";
 import { chemin, espace as T, GROUPES, logos, section } from "@/content/espace";
 import { droitsEffectifs } from "@/lib/serveur/equipe/securite/droits";
 import { minuteServeur } from "@/lib/serveur/equipe/espace";
-import { exigerRole, type Session } from "@/lib/serveur/equipe/session";
+import { comptePartenaire, exigerRole, type Session } from "@/lib/serveur/equipe/session";
 import { BasculeTheme, Cadre } from "./Cadre";
 import { Deconnexion, GroupeNav, LienSection, NavCadre, NavSoleil } from "./NavClient";
 import { Palette } from "./Palette";
@@ -17,7 +17,7 @@ import "./enveloppe.css";
 // zone de travail change (Kevin, 10/11 : plus d'impression de rechargement). Section courante lue dans l'adresse
 // (LienSection, GroupeNav). Sans session : la page seule (écran de connexion G).
 export async function Coque({ role, children }: { role: Role; children: ReactNode }) {
-  const session = await exigerRole(role);
+  const session = await exigerRole(role, true);
   if (!session) return children;
   return <CoqueSession role={role} session={session} minute={minuteServeur()}>{children}</CoqueSession>;
 }
@@ -30,13 +30,14 @@ export function Enveloppe({ children }: { role: Role; session: Session; actif: s
 
 function CoqueSession({ role, session, minute, children }: { role: Role; session: Session; minute: number; children: ReactNode }) {
   const initiales = `${session.prenom[0] ?? ""}${session.nom[0] ?? ""}`.toUpperCase();
-  // « Blog » et « Articles de la boutique » n'apparaissent dans le menu d'un agent qu'avec le droit « site » ou « boutique »
-  // (la page le revérifie : SansDroit sinon)
-  const masquee = (id: string) => role === "agents" && session.role !== "admin" && ((id === "blog" && !droitsEffectifs(session.droits).site) || (id === "boutique" && !droitsEffectifs(session.droits).boutique));
+  // « Blog », « Articles de la boutique » et « Pass Ouidah » n'apparaissent dans le menu d'un agent qu'avec leur droit (la page le
+  // revérifie : SansDroit sinon) ; un compte partenaire ne voit que les pass et son profil
+  const partenaire = comptePartenaire(session), droits = droitsEffectifs(session.droits);
+  const masquee = (id: string) => role === "agents" && session.role !== "admin" && ((partenaire && id !== "pass" && id !== "profil") || (id === "blog" && !droits.site) || (id === "boutique" && !droits.boutique) || (id === "pass" && !droits.pass));
   return (
     <Cadre role={role} theme={session.theme === "sombre" ? "sombre" : "clair"} minute={minute}>
       <NavCadre
-        bas={T.bas[role].map(([id, court]) => {
+        bas={(partenaire ? T.basPartenaire : T.bas[role]).map(([id, court]) => {
           const x = section(role, id);
           return x ? (
             <LienSection key={id} href={chemin(role, id)} racine={id === "accueil"} className="bas">
@@ -49,7 +50,7 @@ function CoqueSession({ role, session, minute, children }: { role: Role; session
         <Image className="esp-nav-logo" src={logos.navigation.src} alt={logos.navigation.alt} width={logos.navigation.largeur} height={logos.navigation.hauteur} sizes="120px" priority />
         <NavSoleil />
         <div className="esp-groupes" id="esp-groupes" data-lenis-prevent>
-          {GROUPES[role].map((g) => (
+          {GROUPES[role].filter((g) => g.sections.some((x) => !masquee(x.id))).map((g) => (
             <GroupeNav key={g.groupe} adresses={g.sections.map((x) => chemin(role, x.id))}>
               <summary>
                 <span>{g.groupe}</span>
@@ -77,7 +78,7 @@ function CoqueSession({ role, session, minute, children }: { role: Role; session
             </span>
             <span>
               {session.prenom} {session.nom}
-              <small>{T.role[session.role]}</small>
+              <small>{partenaire ? T.partenaire : T.role[session.role]}</small>
             </span>
           </div>
         </div>
@@ -87,7 +88,7 @@ function CoqueSession({ role, session, minute, children }: { role: Role; session
       <div className="esp-principal" data-session={session.role}>
         {children}
       </div>
-      <Palette role={role} />
+      {!partenaire && <Palette role={role} />}
     </Cadre>
   );
 }

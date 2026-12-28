@@ -64,7 +64,7 @@ export async function EcranGrille({ role }: { role: Role }) {
   const s = await exigerRole(role);
   if (!s) redirect(`/${role}`);
   const admin = s.role === "admin" && role === "admins";
-  const [prix, tours] = await Promise.all([lireGrille(admin), lireContenu("fr.tours")]);
+  const [prix, tours, fa] = await Promise.all([lireGrille(admin), lireContenu("fr.tours"), lireContenu("service-fa.serviceFa")]);
   return (
     <Enveloppe role={role} session={s} actif="grille" minute={minuteServeur()}>
       <Tete titre={G.titre} sous={admin ? G.sousAdmin : G.sousAgent} />
@@ -104,6 +104,35 @@ export async function EcranGrille({ role }: { role: Role }) {
               </table>
             </div>
           </Bloc>
+          <Bloc id="g-fa" titre={fa.ouverture.titre} compte={fa.choix.formules.length} s={12} i={3}>
+            <p className="mention">
+              {G.fa.note} <Link href={role === "admins" ? "/admins/conciergerie?cle=service-fa.serviceFa" : "/agents/contenu?section=conciergerie"}>{G.fa.lien}</Link>
+            </p>
+            <div className="tableau-defile">
+              <table className="tableau">
+                <thead>
+                  <tr>
+                    <th scope="col">{G.cols.libelle}</th>
+                    <th scope="col">{G.cols.unite}</th>
+                    <th scope="col">{G.cols.prix}</th>
+                    <th scope="col">{G.cols.etat}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fa.choix.formules.map((x) => (
+                    <tr key={x.id} data-fa={x.id}>
+                      <td data-col={G.cols.libelle}>
+                        <b>{x.nom}</b>
+                      </td>
+                      <td data-col={G.cols.unite}>{x.unite ?? ""}</td>
+                      <td data-col={G.cols.prix}>{x.prix === null ? G.circuits.sansPrix : <Montant n={x.prix} />}</td>
+                      <td data-col={G.cols.etat}>{x.prix === null ? fa.choix.surDemande : G.circuits.affiche}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Bloc>
           {!prix ? (
             <Bloc id="g-liste" titre={G.titre} s={12} i={3}>
               <Vide texte={[T.vides.indisponible, ""]} />
@@ -116,7 +145,7 @@ export async function EcranGrille({ role }: { role: Role }) {
             CATEGORIES_SAISIES.map((c, k) => {
               const lignes = prix.filter((p) => p.categorie === c);
               return (
-                <Bloc key={c} id={`g-${c}`} titre={F.categories[c]} compte={lignes.length} s={12} i={3 + k}>
+                <Bloc key={c} id={`g-${c}`} titre={F.categories[c]} compte={lignes.length} s={12} i={4 + k}>
                   {lignes.length ? (
                     <div className="tableau-defile">
                       <table className="tableau">

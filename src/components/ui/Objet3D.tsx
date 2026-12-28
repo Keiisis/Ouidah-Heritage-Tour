@@ -4,7 +4,7 @@ import Image from "next/image";
 // Affichage : une planche WebP par résolution (public/icones-3d/planche-<128|256|512>.webp, npm run icones:sprite) posée en
 // fond d'une image transparente ; toute la page ne demande qu'une image par résolution au lieu d'une par objet. On sert au
 // moins le double de la taille affichée. Les fichiers <nom>-<taille>.webp restent : des contenus en base peuvent les citer.
-export const OBJETS = ["navette", "accueil", "telephone", "hebergement", "tables", "vehicule", "destination", "type-voyage", "calendrier", "horaire", "billet", "temps-fort", "globe", "garder", "soleil", "lune", "a-pied", "fete", "lagune", "photo", "sante", "prise", "passeport"] as const;
+export const OBJETS = ["navette", "accueil", "telephone", "hebergement", "tables", "vehicule", "destination", "type-voyage", "calendrier", "horaire", "billet", "temps-fort", "globe", "garder", "soleil", "lune", "a-pied", "fete", "lagune", "photo", "sante", "prise", "passeport", "fa"] as const;
 export type NomObjet = (typeof OBJETS)[number];
 
 // Planche : objets dans l'ordre d'OBJETS, COLONNES par rangée, séparés d'une marge transparente (fraction d'une case) pour

@@ -13,7 +13,7 @@ import "../fiche.css";
 // Écran d'un agent connecté à qui ce droit n'est pas ouvert (lot « securite », exigerDroit) : le cadre de l'espace et un
 // état honnête, aucune donnée de l'écran demandé. Sans session pour ce rôle, retour à l'entrée, comme partout.
 export async function SansDroit({ role, actif }: { role: Role; actif: string }) {
-  const s = await exigerRole(role);
+  const s = await exigerRole(role, true);
   if (!s) redirect(`/${role}`);
   const x = section(role, actif);
   return (

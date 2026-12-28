@@ -26,5 +26,5 @@ function LienLangue({ code, children, className }: Props) {
 }
 
 export function ChoisirLangue(props: Props) {
-  return <Suspense fallback={<a href={adresseLangue("/", normaliserLangue(props.code))} className={props.className}>{props.children}</a>}><LienLangue {...props} /></Suspense>;
+  return <Suspense fallback={<a href={adresseLangue("/", normaliserLangue(props.code))} hrefLang={props.code.toLowerCase()} lang={props.code.toLowerCase()} className={props.className}>{props.children}</a>}><LienLangue {...props} /></Suspense>;
 }

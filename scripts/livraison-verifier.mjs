@@ -50,6 +50,8 @@ export function cheminAutorise(chemin) {
   if (/\/(?:OFL|LICENSE|LICENCE|COPYING|NOTICE)(?:\.txt|\.md)?$/i.test(chemin)) return /^(?:src|public)\//.test(chemin);
   const extension = extname(chemin).toLowerCase();
   if (chemin === "public/vendor/maplibre-gl-worker.mjs") return false;
+  // page du code QR : ses scripts et ses styles sont servis tels quels ; aucun autre dossier de public/ n'en reçoit
+  if (/^public\/pass-ouidah\/(?:[^/]+\.(?:js|css)|polices\/polices\.css)$/.test(chemin)) return true;
   if (morceaux[0] === "public") return medias.has(extension);
   if (morceaux[0] === "src") return code.has(extension) || medias.has(extension);
   if (["scripts", "tests"].includes(morceaux[0])) return code.has(extension);

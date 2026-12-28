@@ -21,7 +21,7 @@ export const droitsEffectifs = (brut: unknown): Record<Droit, boolean> => {
 
 /** Session de l'espace (`page`, agents par défaut) si ce droit lui est ouvert ; sinon null, comme sans session. */
 export async function exigerDroit(droit: Droit, page: Role = "agents"): Promise<Session | null> {
-  const s = await exigerRole(page);
+  const s = await exigerRole(page, true); // un compte partenaire a tous les autres droits décochés : seul « pass » lui répond oui
   if (!s || s.role === "admin") return s;
   return droitsEffectifs(s.droits)[droit] === true ? s : null;
 }

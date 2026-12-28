@@ -1,0 +1,21 @@
+/* écran « Pass Ouidah » : la personne scannée en grand, puis des tableaux qui s'empilent sous 1100 px (blocs.css) ; champs et boutons : finances.css */
+.esp .esp-pass a:not([class^="bouton"]) { color: inherit; text-underline-offset: 3px; }
+.esp .pass-scanne { display: grid; gap: 16px 32px; align-items: start; justify-items: start; }
+.esp .pass-scanne p { margin: 0 0 4px; }
+.esp .pass-nom { font: 600 28px/1.2 var(--f-titre, Fraunces, Georgia, serif); }
+.esp .pass-scanne ul { margin: 0; padding: 0; display: grid; gap: 4px; }
+.esp .pass-la { font-weight: 700; }
+.esp .pass-supports th[scope="row"] { font: inherit; font-weight: 700; text-align: left; color: inherit; }
+.esp .pass-supports tr:last-child th[scope="row"] { border-bottom: 0; }
+.esp .pass-supports .num { text-align: right; font-variant-numeric: tabular-nums; }
+.esp .pass-recherche { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+.esp .pass-recherche .champ { flex: 1 1 240px; max-width: 420px; }
+.esp .pass-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+@media (max-width: 1100px) {
+  /* finances.css empile chaque case : ici les trois chiffres d'un QR code tiennent sur une ligne */
+  .esp .esp-pass .tableau.pass-supports tr { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .esp .esp-pass .tableau.pass-supports td.num { display: flex; gap: 6px; flex: 0 0 auto; width: auto; margin: 0; padding: 0; }
+  .esp .esp-pass .tableau.pass-supports td.num::before { content: attr(data-label); color: var(--encre-2); }
+  .esp .esp-pass .tableau.pass-supports th[scope="row"] { flex: 1 1 100%; padding: 0; border: 0; }
+  .esp .esp-pass .tableau.pass-liste td:empty { display: none; }
+}

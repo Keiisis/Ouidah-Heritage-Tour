@@ -13,7 +13,9 @@ import * as introuvable from "@/content/introuvable";
 import legal from "@/content/legal.json";
 import { legalUi } from "@/content/legal-ui";
 import releve from "@/content/lieux-ouidah.json";
+import * as pass from "@/content/pass-ouidah";
 import * as quiSommesNous from "@/content/qui-sommes-nous";
+import * as serviceFa from "@/content/service-fa";
 import * as suivi from "@/content/suivi";
 import type { Media } from "@/content/types";
 import { collecter, type Contexte, donnees, F, type Forme, inferer, longueurMax } from "./contenu-regles";
@@ -87,8 +89,12 @@ export const REGISTRE = {
   "fr.tours": e(fr.tours, "circuits", "/#chemins"),
   "fr.tourFilters": e(fr.tourFilters, "circuits", "/#chemins"),
   "fr.evenements": e(fr.evenements, "evenements", "/#agenda"),
+  // page ouverte par les QR codes OHT × Mairie de Ouidah
+  "pass-ouidah.passProgramme": e(pass.passProgramme, "evenements", "/q/site"),
+  "pass-ouidah.passReglages": e(pass.passReglages, "evenements", "/q/site"),
   "fr.conciergeIntro": e(fr.conciergeIntro, "conciergerie", "/#conciergerie"),
   "fr.conciergerie": e(fr.conciergerie, "conciergerie", "/#conciergerie"),
+  "service-fa.serviceFa": e(serviceFa.serviceFa, "conciergerie", "/consultation-du-fa"),
   "histoire.histoireOuverture": e(histoire.histoireOuverture, "histoire", "/ouidah/histoire"),
   "histoire.histoireChapitres": e(histoire.histoireChapitres, "histoire", "/ouidah/histoire"),
   "histoire.histoireFinale": e(histoire.histoireFinale, "histoire", "/ouidah/histoire"),
@@ -109,6 +115,7 @@ export const REGISTRE = {
   "suivi.suivi": e(suivi.suivi, "traductions"),
   "suivi.signer": e(suivi.signer, "traductions"),
   "documents.copiesDocuments": e(copiesDocuments, "traductions"),
+  "pass-ouidah.textesPass": e(pass.textesPass, "traductions", "/q/site"),
   "espace-finances.copiesPayer": e(copiesPayer, "traductions"),
   "assistant-site.assistantSite": e(assistantSite.assistantSite, "traductions"),
   "assistant-site.NOMS_LANGUES": e(assistantSite.NOMS_LANGUES, "traductions"),
@@ -158,6 +165,11 @@ const champsRecherche: Forme = {
   ),
 };
 
+// pass Ouidah : lieux, activités et photos choisis parmi ceux que la page sait montrer ; noms propres jamais traduits
+const heuresPass = (min = 0) => F.texte(90, { min, motif: "heures", traduire: false });
+const lignesPass = (lieux: string[]) => F.liste(F.objet({ lieu: { k: "choix", options: lieux }, quoi: { k: "choix", options: pass.ACTIVITES_PASS }, noms: F.texte(200, { traduire: false }), heures: heuresPass(1) }), 14);
+const listePass = (v: string[]) => F.liste({ ...F.texte(longueurMax(Math.max(...v.map((x) => x.length)), false), { min: 1 }), jetons: [...new Set(v.flatMap((x) => x.match(/\{\w+\}/g) ?? []))] } as Forme, v.length, v.length);
+
 // Formes écrites à la main, par chemin (« [] » = élément de liste, « {} » = fiche d'un dictionnaire).
 const INDICES: Contexte["indices"] = {
   "lieux-ouidah.lieux[].nom": F.texte(longueurMax(Math.max(...releve.lieux.map((l) => l.nom.length)), false), { min: 1, traduire: false }),
@@ -204,6 +216,28 @@ const INDICES: Contexte["indices"] = {
   // crédit exigé par la licence d'une photo changée ; détail d'une option
   "fr.conciergerie[].credit": texteNul(120),
   "fr.conciergerie[].options[].detail": texteNul(80),
+  // consultation du Fa : prix saisis par OHT (null = « prix sur demande ») ; signe de l'année choisi parmi les seize figures ;
+  // photo du plateau figée, la poudre animée est réglée sur ses mesures (components/fa/poudre.ts)
+  "service-fa.serviceFa.choix.formules[].prix": F.nul(F.nombre(true, 1)), // vide = « Prix sur demande » ; jamais 0
+  "service-fa.serviceFa.choix.formules[].unite": texteNul(60),
+  "service-fa.serviceFa.choix.formules[].comprend": texteNul(300, true),
+  "service-fa.serviceFa.tofa.annees[].droite": { k: "choix", options: serviceFa.FIGURES.map((x) => x.id) },
+  "service-fa.serviceFa.tofa.annees[].gauche": { k: "choix", options: serviceFa.FIGURES.map((x) => x.id) },
+  "service-fa.serviceFa.plateau.src": F.fixe(serviceFa.serviceFa.plateau.src),
+  // pass Ouidah : huit jours (la frange du pass a un fil par choix possible), heures relues par la page, listes de longueur fixe
+  "pass-ouidah.passReglages.annee": F.nombre(true, 2027),
+  "pass-ouidah.passReglages.whatsapp": F.nul(F.texte(30, { traduire: false })),
+  "pass-ouidah.passReglages.programmePdf": F.nul(F.texte(400, { motif: "lien", traduire: false })),
+  "pass-ouidah.passReglages.billetsVip": F.nul(F.texte(400, { motif: "lien", traduire: false })),
+  "pass-ouidah.passProgramme": F.liste(
+    F.objet({
+      jour: F.nombre(true, 1), photo: { k: "choix", options: pass.PHOTOS_PASS }, titre: F.texte(60, { traduire: false }), annonce: { k: "choix", options: ["", "ouverture", "voix", "cloture"] }, avec: F.texte(160, { traduire: false }),
+      spectacle: heuresPass(), vip: F.nul(F.nombre(true, 1)), dj: heuresPass(), soiree: { k: "choix", options: ["dj", "djFin"] }, places: lignesPass(pass.LIEUX_PASS), couvents: lignesPass(pass.COUVENTS_PASS),
+    }), 8, 8,
+  ),
+  ...Object.fromEntries(Object.entries(pass.textesPass).flatMap(([l, x]) => [
+    ...Object.entries({ m: x.m, u: x.u }), ...Object.entries(x.s).map(([k, v]) => [`s.${k}`, v] as const), ...Object.entries(x.fa.r).map(([k, v]) => [`fa.r.${k}`, v] as const),
+  ].map(([k, v]) => [`pass-ouidah.textesPass.${l}.${k}`, listePass(v)]))),
   // documents d'époque et photos d'aujourd'hui de la page Histoire (MediaHistoire)
   "histoire.histoireChapitres[].pieces[].hier": mediaHistoire,
   "histoire.histoireChapitres[].pieces[].auj": mediaHistoire,

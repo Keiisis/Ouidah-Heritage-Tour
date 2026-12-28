@@ -80,25 +80,26 @@ export function Header({ blog }: { blog: boolean }) {
     </div>
   );
 
+  // flou à partir de 768 px seulement : sur téléphone il figeait 200 ms au premier geste, sous un fond presque opaque
   return (
     <>
       <header
         data-navigation
         className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
-          defile ? "border-b border-white/10 bg-abyss/90 py-3 shadow-[0_1px_0_rgb(0_0_0/0.06)] backdrop-blur-[16px]" : "bg-gradient-to-b from-abyss/90 via-abyss/40 to-transparent py-4"
+          defile ? "border-b border-white/10 bg-abyss/97 py-3 shadow-[0_1px_0_rgb(0_0_0/0.06)] md:bg-abyss/90 md:backdrop-blur-[16px]" : "bg-gradient-to-b from-abyss/90 via-abyss/40 to-transparent py-4"
         } [@media(max-height:480px)]:py-1`}
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px] px-4 max-[359px]:px-3 sm:px-6 lg:px-8">
           {/* paysage bas (téléphone couché) : barre ramenée à 52 px au lieu de 73 */}
-          <div className="flex h-12 items-center justify-between gap-6 [@media(max-height:480px)]:h-11">
-            <Link href="/" aria-label={nav.home} className="group flex shrink-0 items-center gap-3 focus-visible:outline-sun">
+          <div className="flex h-12 items-center justify-between gap-3 sm:gap-6 [@media(max-height:480px)]:h-11">
+            <Link href="/" aria-label={nav.home} className="group flex shrink-0 items-center gap-3 focus-visible:outline-sun max-[359px]:gap-2">
               {/* emblème rond original sur pastille blanche + nom (la patronne, via Kevin le 10/11 : la bannière « OUIDAH » le dénaturait) */}
               <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white transition-transform group-hover:scale-[1.04] sm:size-11 lg:size-12">
                 <Image src={nav.embleme.src} alt="" width={48} height={48} priority className="size-[34px] sm:size-[38px] lg:size-[42px]" />
               </span>
-              <span className="font-display text-2xl/none font-semibold tracking-tight text-white">
+              <span className="font-display text-2xl/none font-semibold tracking-tight text-white max-[359px]:text-xl/none">
                 {nav.wordmark[0]}
-                <span className="mt-1 block text-[13px]/none text-sun sm:mt-0 sm:inline sm:text-2xl/none"> {nav.wordmark[1]}</span>
+                <span className="mt-1 block text-[13px]/none text-sun max-[359px]:text-[11px]/none sm:mt-0 sm:inline sm:text-2xl/none"> {nav.wordmark[1]}</span>
               </span>
             </Link>
 
@@ -159,8 +160,8 @@ export function Header({ blog }: { blog: boolean }) {
               })}
             </nav>
 
-            <div className="flex shrink-0 items-center gap-3">
-              <div className="hidden sm:flex">{bascule(false, "px-2.5 py-1")}</div>
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <div className="hidden min-[800px]:flex">{bascule(false, "px-2.5 py-1")}</div>
 
               <details className="relative hidden md:block">
                 <summary
@@ -181,7 +182,7 @@ export function Header({ blog }: { blog: boolean }) {
 
               <Link
                 href={nav.book.href}
-                className="inline-flex shrink-0 items-center justify-center rounded-full bg-sun px-5 py-2.5 text-sm font-bold tracking-tight whitespace-nowrap text-abyss shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-sun-deep hover:shadow-md focus-visible:outline-sun active:scale-[0.98]"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-sun px-3.5 py-2.5 text-sm font-bold max-[379px]:px-3 max-[379px]:text-xs max-[359px]:px-2 sm:px-5 tracking-tight whitespace-nowrap text-abyss shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:bg-sun-deep hover:shadow-md focus-visible:outline-sun active:scale-[0.98]"
               >
                 {livre}
               </Link>
@@ -196,7 +197,7 @@ export function Header({ blog }: { blog: boolean }) {
                 aria-haspopup="dialog"
                 aria-expanded={tiroirOuvert}
                 aria-controls="site-menu"
-                className="relative rounded-lg p-2 text-white/90 transition-colors before:absolute before:-inset-0.5 hover:bg-white/10 hover:text-white focus-visible:outline-sun min-[1440px]:hidden"
+                className="relative rounded-lg p-2 text-white/90 transition-colors before:absolute before:-inset-0.5 max-[359px]:p-1 max-[359px]:before:-inset-1.5 hover:bg-white/10 hover:text-white focus-visible:outline-sun min-[1440px]:hidden"
               >
                 <Icon name="menu" className="size-6" />
               </button>
@@ -222,7 +223,7 @@ export function Header({ blog }: { blog: boolean }) {
           }
         }}
         data-lenis-prevent
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-abyss/95 text-white backdrop-blur-xl min-[1440px]:hidden"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-abyss/97 text-white md:bg-abyss/95 md:backdrop-blur-xl min-[1440px]:hidden"
       >
         <div className="flex min-h-full flex-col justify-between overflow-y-auto px-6 pt-24 pb-8">
           <button type="button" onClick={fermer} aria-label={nav.close} className="absolute top-4 right-4 rounded-lg p-2 text-white/90 before:absolute before:-inset-0.5 hover:bg-white/10 hover:text-white focus-visible:outline-sun sm:right-6">

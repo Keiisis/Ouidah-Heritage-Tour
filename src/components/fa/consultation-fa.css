@@ -1,0 +1,201 @@
+/* Page « Consultation du Fa » · scène navy : le vrai plateau reste à l'écran, le récit défile à côté (ou dessous en portrait)
+   et change la poudre ; puis le plateau royal sur noir, le rendez-vous et les usages sur blanc pur, le choix sur navy.
+   Jetons du site, encres froides sur blanc. Mouvement : transform et opacity, coupé en « mouvement réduit ». Préfixe fa-. */
+.fa {
+  --fa-nuit: var(--surface-inverse);
+  --fa-noir: #020101; /* noir de la photo du plateau royal */
+  --fa-encre: #121a33; --fa-encre-2: #3f4863; --fa-encre-3: #5a6379; --fa-filet: #dde1ea;
+  --fa-clair-2: rgb(255 255 255 / 0.84); --fa-clair-3: rgb(255 255 255 / 0.7); --fa-filet-clair: rgb(255 255 255 / 0.2);
+  --fa-courbe: cubic-bezier(0.625, 0.05, 0, 1);
+  background: #fff; color: var(--fa-encre); font-size: 18px; line-height: 1.6;
+}
+.fa h1, .fa h2, .fa h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.fa h2 { font-size: clamp(34px, 4vw, 60px); line-height: 1.06; }
+.fa p, .fa figcaption, .fa-formule-texte { text-wrap: pretty; }
+.fa-temps p, .fa figcaption, .fa-formule-texte { text-wrap: balance; }
+.fa :focus-visible:not(.oht-btn) { outline: 2px solid var(--brand-primary); outline-offset: 4px; }
+.fa .on-dark :focus-visible:not(.oht-btn), .fa-scene :focus-visible:not(.oht-btn) { outline-color: var(--accent-sun); }
+.fa .on-dark .oht-btn:focus-visible .oht-btn-pilule { outline-color: var(--accent-sun); }
+
+/* scène */
+.fa-scene { position: relative; background: var(--fa-nuit); color: #fff; }
+.fa-estrade { position: sticky; top: 0; height: 100svh; overflow: clip; background: var(--fa-nuit); user-select: none; -webkit-user-select: none; }
+.fa-toile { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fa-plateau { position: absolute; top: calc(50% + 30px); right: max(28px, calc((100vw - 1440px) / 2 + 20px)); width: var(--fa-l); aspect-ratio: 1500 / 1170; transform: translateY(-50%); --fa-l: min(57vw, calc((100svh - 140px) * 1.282)); }
+.fa-plateau img { display: block; width: 100%; height: auto; }
+.est-vive .fa-plateau img, .fa-choix-plateau.est-vive img { opacity: 0; } /* la poudre animée redessine la photo entière */
+.fa-estrade[data-en-cours="signes"] .fa-plateau, .fa-estrade[data-en-cours="question"] .fa-plateau { --fa-l: min(65vw, calc((100svh - 110px) * 1.282)); }
+/* on écrit dans la poudre ; le cadre, lui, laisse défiler la page */
+.est-vive[data-en-cours="question"] .fa-plateau { clip-path: inset(17% 13%); touch-action: none; cursor: crosshair; }
+.fa-recits { position: relative; margin-top: -100svh; pointer-events: none; }
+.fa-recits a, .fa-recits button { pointer-events: auto; }
+.fa-temps { display: flex; align-items: center; min-height: 118svh; max-width: 1440px; margin-inline: auto; padding: 96px 64px; view-timeline: --fa-temps block; }
+.fa-temps > div { width: min(33vw, 470px); }
+.fa-temps:nth-child(n + 4) > div { width: min(26vw, 380px); }
+.fa-temps p { margin-top: 20px; color: var(--fa-clair-2); }
+.fa-ouverture { min-height: 100svh; }
+.fa-ouverture h1 { font-size: clamp(38px, 5.6vw, 88px); line-height: 0.98; }
+.fa-ouverture h1 + p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #fff; }
+.fa .fa-pape { margin-top: 12px; }
+.fa-action { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 0; margin-top: 32px; }
+.fa .fa-action .fa-prix { margin: 0; color: #fff; font-weight: 600; }
+.fa-annees { display: flex; gap: 8px; margin-top: 28px; }
+.fa-annees button { min-width: 76px; min-height: 48px; padding: 0 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--fa-filet-clair); font: 600 17px/1 var(--font-text); font-variant-numeric: tabular-nums; color: #fff; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.fa-annees button:hover { background: rgb(255 255 255 / 0.1); }
+.fa-annees button:active, .fa-film button:active { scale: 0.96; }
+.fa-annees button[aria-pressed="true"] { background: #fff; color: var(--surface-abyss); box-shadow: none; }
+.fa .fa-signe { display: flex; align-items: center; gap: 18px; margin-top: 24px; color: #fff; font: 600 clamp(28px, 2.6vw, 38px)/1 var(--font-display); letter-spacing: -0.01em; }
+.fa-signe svg { width: 40px; height: 56px; fill: none; stroke: var(--accent-sun); stroke-width: 2.5; stroke-linecap: round; }
+
+/* portrait : le plateau en haut, le récit passe dessous */
+@media (max-width: 1023px) and (min-height: 541px) {
+  .fa-estrade { z-index: 2; height: 47svh; overflow: visible; }
+  .fa-toile { mask-image: linear-gradient(var(--fa-nuit) calc(100% - 28px), transparent); }
+  .fa-estrade::after { content: ""; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(var(--fa-nuit), rgb(11 22 56 / 0)); pointer-events: none; }
+  .fa-plateau, .fa-estrade[data-en-cours] .fa-plateau { --fa-l: min(95vw, calc((47svh - 84px) * 1.282)); top: calc(50% + 34px); right: 50%; transform: translate(50%, -50%); }
+  .fa-recits { margin-top: 0; }
+  .fa-temps { min-height: 66svh; align-items: flex-start; padding: 56px 24px 48px; }
+  .fa-temps > div, .fa-temps:nth-child(n + 4) > div { width: min(100%, 560px); }
+  .fa-temps:last-child { min-height: 58svh; }
+  .fa-ouverture { min-height: 53svh; padding-top: 24px; }
+  .fa-ouverture h1 { font-size: clamp(34px, 10.2vw, 64px); }
+  .fa-temps p, .fa-ouverture h1 + p { margin-top: 14px; }
+  .fa .fa-pape { margin-top: 8px; }
+  .fa-action { margin-top: 22px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 541px) {
+  .fa-temps { padding-inline: 40px; }
+  /* tablette : le plateau prend les trois cinquièmes de l'écran */
+  .fa-estrade { height: 60svh; }
+  .fa-plateau, .fa-estrade[data-en-cours] .fa-plateau { --fa-l: min(92vw, calc((60svh - 100px) * 1.282)); }
+  .fa-ouverture { min-height: 40svh; }
+}
+/* téléphone couché : même disposition que l'ordinateur, resserrée */
+@media (max-height: 540px) {
+  .fa-plateau, .fa-estrade[data-en-cours] .fa-plateau { --fa-l: min(50vw, calc((100svh - 92px) * 1.282)); top: calc(50% + 34px); right: 20px; }
+  .fa-temps { padding: 84px 24px 24px; }
+  .fa-temps > div, .fa-temps:nth-child(n + 4) > div { width: min(43vw, 420px); }
+  .fa-ouverture h1 { font-size: clamp(30px, 4.6vw, 44px); }
+  .fa h2 { font-size: clamp(26px, 3.6vw, 34px); }
+  .fa-temps p, .fa-ouverture h1 + p { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .fa .fa-pape { display: none; } /* repris mot pour mot par le choix de la rencontre */
+  .fa-action { margin-top: 16px; }
+}
+
+/* le plateau royal : il s'éclaire en arrivant */
+.fa-heritage { position: relative; overflow: clip; background: linear-gradient(var(--fa-nuit), var(--fa-noir) 260px); color: #fff; view-timeline: --fa-heritage block; }
+.fa-heritage-texte { position: relative; z-index: 1; padding-top: clamp(96px, 12vw, 176px); }
+.fa-heritage h2 { max-width: 17ch; }
+.fa-heritage p { max-width: 54ch; margin-top: 24px; color: var(--fa-clair-2); }
+.fa-heritage-photo { position: relative; order: 2; aspect-ratio: 2200 / 1180; margin-top: -21vw; mask-image: linear-gradient(transparent, #000 34%); } /* moitié haute de la photo : noire, le texte s'y pose ; fondue dans le dégradé */
+.fa-heritage { display: flex; flex-direction: column; }
+.fa-heritage-photo img { object-fit: cover; object-position: 50% 0; }
+@media (max-width: 767px) { .fa-heritage-photo { aspect-ratio: 1 / 0.86; margin-top: -26vw; } .fa-heritage-photo img { object-position: 42% 0; } }
+/* téléphone couché : titre et visages dans le même écran */
+@media (max-height: 540px) { .fa-heritage-texte { padding-top: 76px; } .fa-heritage-photo { margin-top: max(-25vw, -160px); } .fa-heritage p { max-width: 80ch; margin-top: 10px; font-size: 16px; line-height: 1.45; } }
+
+/* le rendez-vous */
+.fa-rencontre-grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-block: clamp(80px, 9vw, 144px) clamp(56px, 6vw, 96px); }
+.fa-rencontre h2 { grid-column: 1 / span 9; margin-bottom: clamp(40px, 5vw, 80px); }
+.fa-film { grid-column: 1 / span 7; }
+.fa-film-cadre { position: relative; overflow: clip; border-radius: 4px; }
+.fa-film video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 572; background: var(--fa-noir); object-fit: cover; transform: scale(1.035); } /* bords noirs du film numérisé hors du cadre */
+.fa-film button { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--surface-abyss); cursor: pointer; }
+.fa figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--fa-encre-3); }
+.fa-etapes { grid-column: 9 / -1; grid-row: 2 / span 2; align-self: start; position: sticky; top: 112px; }
+.fa-etapes li { padding: 24px 0 28px; border-top: 1px solid var(--fa-filet); }
+.fa-etapes li:first-child { padding-top: 0; border-top: 0; }
+.fa-etapes h3 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+.fa-etapes p { margin-top: 8px; font-size: 17px; color: var(--fa-encre-2); }
+.fa-gestes { grid-column: 3 / span 5; margin-top: 48px; }
+.fa-gestes img { display: block; width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 1023px) {
+  .fa-rencontre-grille { grid-template-columns: minmax(0, 1fr); }
+  .fa-rencontre h2, .fa-film, .fa-etapes, .fa-gestes { grid-column: 1 / -1; grid-row: auto; }
+  .fa-etapes { position: static; margin-top: 40px; }
+  .fa-gestes { margin-top: 24px; }
+}
+
+/* usages */
+.fa-usages-grille { display: grid; grid-template-columns: 4fr 8fr; gap: 32px; padding-block: clamp(56px, 6vw, 96px) clamp(88px, 9vw, 144px); }
+.fa-usages details { border-top: 1px solid var(--fa-filet); interpolate-size: allow-keywords; }
+.fa-usages details:last-child { border-bottom: 1px solid var(--fa-filet); }
+.fa-usages summary { position: relative; display: block; padding: 20px 56px 20px 0; font: 600 clamp(20px, 1.7vw, 23px)/1.3 var(--font-display); letter-spacing: -0.01em; cursor: pointer; }
+.fa-usages summary::-webkit-details-marker { display: none; }
+.fa-usages summary::before, .fa-usages summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 18px; height: 1.5px; background: var(--brand-primary); transition: transform 0.4s var(--fa-courbe); }
+.fa-usages summary::after { transform: rotate(90deg); }
+.fa-usages details[open] summary::after { transform: rotate(0deg); }
+.fa-usages summary:hover { color: var(--brand-primary); }
+.fa-usages details p { max-width: 62ch; padding-bottom: 24px; color: var(--fa-encre-2); }
+.fa-usages details::details-content { height: 0; overflow: clip; transition: height 0.45s var(--fa-courbe), content-visibility 0.45s allow-discrete; }
+.fa-usages details[open]::details-content { height: auto; }
+@media (max-width: 1023px) { .fa-usages-grille { grid-template-columns: minmax(0, 1fr); } }
+
+/* choix de la rencontre : le plateau revient, un long trait par rencontre retenue */
+.fa-choix { background: var(--fa-nuit); color: #fff; }
+.fa-choix-grille { display: grid; grid-template: "texte options" auto "plateau options" auto "plateau pied" 1fr / 6fr 7fr; column-gap: 56px; padding-block: clamp(96px, 9vw, 144px); }
+.fa-choix-corps { display: contents; }
+.fa-choix-texte { grid-area: texte; }
+.fa-choix-texte p { margin-top: 20px; color: var(--fa-clair-2); }
+.fa-choix-plateau { grid-area: plateau; position: relative; align-self: start; margin: 0 -40px -40px; padding: 40px; }
+.fa-choix-plateau > div { position: relative; }
+.fa-choix-plateau .fa-toile { mask: linear-gradient(90deg, transparent, #000 20px calc(100% - 20px), transparent) intersect, linear-gradient(transparent, #000 20px calc(100% - 24px), transparent); }
+.fa-choix-plateau img { display: block; width: 100%; height: auto; }
+.fa-choix-grille fieldset { grid-area: options; min-width: 0; }
+.fa-formule { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 28px 0; border-top: 1px solid var(--fa-filet-clair); cursor: pointer; }
+.fa-formule:first-child { border-top: 0; padding-top: 6px; }
+.fa-formule input { appearance: none; -webkit-appearance: none; display: grid; place-content: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px #fff; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s, scale 0.2s; }
+.fa-formule input::before, .fa-formule input::after { content: ""; grid-area: 1 / 1; width: 18px; height: 18px; transition: transform 0.35s var(--fa-courbe); }
+.fa-formule input::before { background: var(--surface-abyss); clip-path: polygon(14% 48%, 4% 58%, 38% 90%, 96% 20%, 85% 11%, 38% 68%); transform: scale(0); }
+.fa-formule input::after { background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat, linear-gradient(#fff, #fff) center / 2px 100% no-repeat; }
+.fa-formule input:checked { background: var(--accent-sun); box-shadow: none; }
+.fa-formule input:checked::before { transform: scale(1); }
+.fa-formule input:checked::after { transform: rotate(90deg) scale(0); }
+.fa-formule:hover input:not(:checked) { background: rgb(255 255 255 / 0.1); }
+.fa-formule:active input { scale: 0.92; }
+.fa-formule-nom { font: 600 clamp(24px, 2.3vw, 34px)/1.15 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+.fa-formule-prix { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.fa-formule-texte { grid-column: 2 / -1; max-width: 56ch; color: var(--fa-clair-2); }
+.fa-formule-texte > span { display: block; margin-top: 4px; color: var(--fa-clair-3); }
+.fa-choix-pied { grid-area: pied; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 0; padding-top: 32px; border-top: 1px solid var(--fa-filet-clair); }
+.fa-choix-pied p { flex: 1 1 260px; max-width: 48ch; font-size: 16px; line-height: 1.5; color: var(--fa-clair-2); }
+.fa-choix-pied .fa-prix { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 600; color: #fff; }
+/* portrait : le plateau reste sous l'en-tête pendant le choix, puis repart avec la dernière rencontre (le bouton reste dégagé) */
+@media (max-width: 1023px) and (min-height: 541px) {
+  .fa-choix-grille { --fa-l: min(100%, 34svh * 1.282); padding-block: 88px 72px; }
+  .fa-choix-grille, .fa-choix-corps { display: block; }
+  .fa-choix-plateau { position: sticky; top: 64px; z-index: 1; margin: 0 -24px; padding: 20px 24px 28px; background: linear-gradient(var(--fa-nuit) calc(100% - 24px), transparent); }
+  .fa-choix-plateau > div { width: var(--fa-l); margin-inline: auto; }
+  .fa-formule input { scroll-margin-top: calc(34svh + 136px); }
+}
+@media (max-height: 540px) {
+  .fa-choix-grille { column-gap: 32px; padding-block: 88px 56px; }
+  .fa-choix-plateau { position: sticky; top: 48px; margin: 0 -20px; padding: 20px; }
+  .fa-formule { padding-block: 18px; }
+  .fa .fa-formule-nom { font-size: 21px; }
+}
+@media (max-width: 639px) {
+  .fa-formule { grid-template-columns: 40px minmax(0, 1fr); gap: 6px 16px; }
+  .fa-formule-prix { grid-column: 2; grid-row: 3; text-align: left; }
+  .fa-formule-texte { font-size: 17px; }
+}
+@media (forced-colors: active) { .fa-formule input { appearance: auto; } }
+
+/* l'assistant du site tient dans son emblème : il laisse le plateau et le choix dégagés */
+body:has(.fa-scene) .as-lanceur { padding: 6px; }
+body:has(.fa-scene) .as-lanceur > :not(.as-embleme) { display: none; }
+
+/* mouvement lié au défilement */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @media (min-width: 1024px), (max-height: 540px) {
+      .fa-temps > div { animation: fa-passe linear both; animation-timeline: --fa-temps; animation-range: cover; }
+      .fa-ouverture > div { animation-name: fa-sort; animation-range: exit; }
+    }
+    .fa-heritage-photo img { animation: fa-approche linear both; animation-timeline: --fa-heritage; animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes fa-passe { 0%, 18% { opacity: 0; transform: translateY(48px); } 38%, 62% { opacity: 1; transform: none; } 82%, 100% { opacity: 0; transform: translateY(-48px); } }
+@keyframes fa-sort { 45%, 100% { opacity: 0; transform: translateY(-48px); } }
+@keyframes fa-approche { from { opacity: 0.12; transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .fa *, .fa *::before, .fa *::after, .fa-usages details::details-content { transition: none !important; } }

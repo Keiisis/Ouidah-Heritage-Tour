@@ -269,6 +269,7 @@ export const finances = {
       affiche: "Affiché sur le site",
       masque: "Non affiché sur le site",
     },
+    fa: { note: "Prix saisis dans la rubrique Conciergerie du site, affichés sur la page du service. Vides : « prix sur demande ».", lien: "Modifier les prix de la consultation du Fa" },
     vide: ["Aucun prix dans la grille.", "Un admin les saisit ici, ligne par ligne."] as [string, string],
     videAgent: ["Aucun prix dans la grille.", "Un admin les saisit : ils apparaîtront ici."] as [string, string],
     cols: { libelle: "Libellé", unite: "Unité", prix: "Prix", etat: "État", actions: "" },

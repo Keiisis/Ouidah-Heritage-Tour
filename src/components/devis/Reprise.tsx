@@ -23,7 +23,7 @@ export function Reprise({ jeton }: { jeton: string }) {
     let annule = false;
     (async () => {
       try {
-        const res = await fetch("/api/devis/reprise", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jeton }) });
+        const res = await fetch("/api/devis/reprise", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jeton, langue }) });
         if (annule) return;
         if (!res.ok) return setPerdu(true);
         const b = (await res.json()) as Brouillon;

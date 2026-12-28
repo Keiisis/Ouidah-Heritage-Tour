@@ -111,7 +111,7 @@ function MotDePasse() {
 }
 
 export async function EcranProfil() {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) redirect("/agents");
   const p = await lireProfilMoi();
   const autres = p?.sessions?.filter((x) => !x.courante) ?? [];

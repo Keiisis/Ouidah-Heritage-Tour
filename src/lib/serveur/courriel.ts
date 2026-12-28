@@ -14,7 +14,8 @@ export const courrielConfigure = () => {
   return Boolean(process.env.SMTP_HOTE?.trim() && Number.isInteger(port) && port > 0 && port <= 65535 && process.env.SMTP_UTILISATEUR?.trim() && process.env.SMTP_MDP);
 };
 
-export type PieceJointe = { nom: string; contenu: Uint8Array; type: string };
+/** cid : la pièce s'affiche aussi dans le message, par <img src="cid:…">. */
+export type PieceJointe = { nom: string; contenu: Uint8Array; type: string; cid?: string };
 
 /** « nadia@exemple.com » → « n***@e***.com » : assez pour reconnaître un envoi, sans l'adresse en clair. */
 export const adresseMasquee = (a: string) => {
@@ -80,7 +81,7 @@ export async function envoyerCourriel(m: { a: string; sujet: string; html: strin
       messageId: `<${m.cle}@${adresse.split("@")[1]}>`,
       ...(m.repondreA ? { replyTo: m.repondreA } : {}),
       ...(m.enReponseA ? { inReplyTo: m.enReponseA, references: m.enReponseA } : {}),
-      ...(m.pieces?.length ? { attachments: m.pieces.map((p) => ({ filename: p.nom, content: Buffer.from(p.contenu), contentType: p.type })) } : {}),
+      ...(m.pieces?.length ? { attachments: m.pieces.map((p) => ({ filename: p.nom, content: Buffer.from(p.contenu), contentType: p.type, ...(p.cid ? { cid: p.cid } : {}) })) } : {}),
       ...(m.entetes ? { headers: m.entetes } : {}),
     };
     if (m.copie) {

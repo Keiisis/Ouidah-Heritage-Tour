@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import type { Role } from "@/content/equipe";
 import { base, baseConfiguree } from "../base";
 import { autorise, COOKIE, iso, jetonValide, nouveauJeton, optionsCookie, type RoleCompte, SESSION_MAX_MS, SESSION_MS, sha256 } from "./outils";
+import { DROITS } from "./partage";
 import { requeteBloquee } from "./securite/ip";
 
 // Sessions de l'équipe et couche d'accès (DAL, doc Next 16 « Authentication » › Creating a Data Access Layer) : la page et
@@ -61,10 +62,17 @@ export const lireSession = cache(async (): Promise<Session | null> => {
   }
 });
 
-/** Session dont le rôle ouvre cette entrée (un agent est refusé sur /admins), sinon null. */
-export async function exigerRole(page: Role): Promise<Session | null> {
+/** Compte d'un partenaire (Mairie de Ouidah) : un agent dont « pass » est le seul droit, tous les autres décochés un à un. */
+export function comptePartenaire(s: Pick<Session, "role" | "droits">) {
+  const d = (s.droits && typeof s.droits === "object" ? s.droits : {}) as Record<string, unknown>;
+  return s.role === "agent" && d.pass === true && DROITS.every((k) => k === "pass" || d[k] === false);
+}
+
+/** Session dont le rôle ouvre cette entrée (un agent est refusé sur /admins), sinon null. Un compte partenaire n'ouvre que ce
+ * qui l'admet par écrit (`partenaire`) : l'écran des pass et son profil. Tout écran ou action à venir lui est donc fermé. */
+export async function exigerRole(page: Role, partenaire = false): Promise<Session | null> {
   const s = await lireSession();
-  return s && autorise(s.role, page) ? s : null;
+  return s && autorise(s.role, page) && (partenaire || !comptePartenaire(s)) ? s : null;
 }
 
 /** Ferme la session de ce navigateur : révoquée en base, cookie effacé, mode aperçu du contenu quitté (route handler

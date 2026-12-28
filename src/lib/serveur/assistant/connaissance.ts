@@ -5,6 +5,7 @@ import type { Media } from "@/content/types";
 import { histoireChapitres } from "@/content/histoire";
 import legal from "@/content/legal.json";
 import releve from "@/content/lieux-ouidah.json";
+import type { ServiceFa } from "@/content/service-fa";
 import { lireContenu } from "@/lib/contenu";
 import { iso, jourOuidah, prochaine } from "@/lib/jours";
 import { base } from "../base";
@@ -19,7 +20,7 @@ import { type Catalogue, choisir, type Fiche, formater } from "./regles";
 // capital) n'entre jamais. Les prix n'entrent que s'ils sont publiés (circuit priceVisible, prix d'offre non nul).
 
 type Champ = { libelle: string; valeur: string | string[] | null; visible: boolean };
-type ContenuConnaissance = { conciergerie: typeof conciergerie; destinations: typeof destinations; emergency: typeof emergency; evenements: typeof evenements; FICHES_LIEU: typeof FICHES_LIEU; places: typeof places; preparer: typeof preparer; reasons: typeof reasons; tenReasons: typeof tenReasons; tours: typeof tours; welcome: typeof welcome; histoireChapitres: typeof histoireChapitres; legal: typeof legal; releve: typeof releve };
+type ContenuConnaissance = { conciergerie: typeof conciergerie; destinations: typeof destinations; emergency: typeof emergency; evenements: typeof evenements; FICHES_LIEU: typeof FICHES_LIEU; places: typeof places; preparer: typeof preparer; reasons: typeof reasons; serviceFa: ServiceFa; tenReasons: typeof tenReasons; tours: typeof tours; welcome: typeof welcome; histoireChapitres: typeof histoireChapitres; legal: typeof legal; releve: typeof releve };
 // informations de la société que l'assistant peut citer (le siège exact, l'IFU et le capital n'y sont pas)
 const PUBLIQUES = ["denomination", "forme", "activite", "ville", "quartier", "agence", "rccm", "carte", "licence", "presidente", "telephones", "email"];
 const champ = (k: string, societe: Record<string, Champ> = legal.societe): string | null => {
@@ -58,7 +59,7 @@ const photo = (...m: (Media | null | undefined)[]) => m.find((x) => x?.src.start
 
 /** Fiches tirées du contenu publié, avec les prochaines dates d'événements. */
 function fichesContenu(aujourdhui: number, contenu: ContenuConnaissance): Fiche[] {
-  const { conciergerie, destinations, evenements, FICHES_LIEU, places, preparer, reasons, tenReasons, tours, histoireChapitres, legal, releve } = contenu;
+  const { conciergerie, destinations, evenements, FICHES_LIEU, places, preparer, reasons, serviceFa, tenReasons, tours, histoireChapitres, legal, releve } = contenu;
   const nomLieu = (slug: string) => destinations.find((d) => d.slug === slug)?.name ?? slug;
   const f: Fiche[] = [];
   for (const t of tours) {
@@ -82,6 +83,9 @@ function fichesContenu(aujourdhui: number, contenu: ContenuConnaissance): Fiche[
   for (const q of conciergerie) {
     f.push({ id: `service:${q.id}`, titre: `Service ${q.nom.replace(/\.$/, "")}`, texte: [q.moment, q.question, q.lead, `choix : ${q.options.map((o) => (o.detail ? `${o.label} (${o.detail})` : o.label)).join(", ")}`, "à demander dans le devis"].filter(Boolean).join(" ; ") });
   }
+  const { ouverture, rencontre, conseils, choix } = serviceFa;
+  f.push({ id: "service:fa-page", titre: `${ouverture.titre} (page /consultation-du-fa)`, texte: [ouverture.texte, ...choix.formules.map((x) => `${x.nom} : ${x.texte} ${x.prix === null ? choix.surDemande : `${fcfa(x.prix)}${x.unite ? ` ${x.unite}` : ""}`}.`), ...rencontre.etapes.map((x) => `${x.titre} ${x.texte}`)].join(" ") });
+  f.push({ id: "service:fa-usages", titre: `${ouverture.titre} : ${conseils.titre}`, texte: conseils.questions.map((x) => `${x.question} ${x.reponse}`).join(" ") });
   for (const p of preparer) f.push({ id: `preparer:${p.id}`, titre: p.titre, texte: [`${p.cle.valeur} ${p.cle.texte}`, ...p.points].join(" ") });
   for (const r of tenReasons) f.push({ id: `raison:${r.slug}`, titre: r.title, texte: `${r.category} : ${r.text}` });
   f.push({ id: "oht:engagements", titre: "Engagements d'OHT", texte: reasons.map((r) => `${r.title} : ${r.text}`).join(" ") });
@@ -154,12 +158,12 @@ async function partsBase() {
 
 /** Texte CONNAISSANCES pour une question (socle + fiches les plus proches) et catalogue des actions possibles. */
 export async function connaissances(question: string): Promise<{ texte: string; catalogue: Catalogue; emailsPublics: string[] }> {
-  const [{ articles, fiches }, conciergerie, destinations, emergency, evenements, FICHES_LIEU, places, preparer, reasons, tenReasons, tours, welcome, histoireChapitres, legal, releve] = await Promise.all([
+  const [{ articles, fiches }, conciergerie, destinations, emergency, evenements, FICHES_LIEU, places, preparer, reasons, tenReasons, tours, welcome, histoireChapitres, legal, releve, serviceFa] = await Promise.all([
     partsBase(), lireContenu("fr.conciergerie"), lireContenu("fr.destinations"), lireContenu("fr.emergency"), lireContenu("fr.evenements"),
     lireContenu("fr.FICHES_LIEU"), lireContenu("fr.places"), lireContenu("fr.preparer"), lireContenu("fr.reasons"), lireContenu("fr.tenReasons"),
-    lireContenu("fr.tours"), lireContenu("fr.welcome"), lireContenu("histoire.histoireChapitres"), lireContenu("legal"), lireContenu("lieux-ouidah"),
+    lireContenu("fr.tours"), lireContenu("fr.welcome"), lireContenu("histoire.histoireChapitres"), lireContenu("legal"), lireContenu("lieux-ouidah"), lireContenu("service-fa.serviceFa"),
   ]);
-  const contenu = { conciergerie, destinations, emergency, evenements, FICHES_LIEU, places, preparer, reasons, tenReasons, tours, welcome, histoireChapitres, legal, releve };
+  const contenu = { conciergerie, destinations, emergency, evenements, FICHES_LIEU, places, preparer, reasons, serviceFa, tenReasons, tours, welcome, histoireChapitres, legal, releve };
   const raison = (slug: string) => tenReasons.find((r) => r.slug === slug)?.image;
   const toutes = [...fiches, ...fichesContenu(jourOuidah(Date.now()), contenu), ...articles];
   const choisies = choisir(toutes, question, LIMITES.connaissanceCaracteres);

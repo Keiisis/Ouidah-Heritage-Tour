@@ -18,6 +18,7 @@ type Action =
   | "courriel.brouillon" | "courriel.test" | "courriel.envoi" | "courriel.refus"
   | "modele.enregistre" | "modele.retire" | "modele.test"
   | "lettre.brouillon" | "lettre.test" | "lettre.envoi"
+  | "pass.accueil" | "pass.export"
   // terrain (lot L5) : details.reservation = la réservation du billet, details.nombre = son rang, details.motif = le refus ;
   // details.commande = la commande boutique, details.etape = son nouvel état
   | "billet.entree" | "billet.refus" | "commande.statut" | "commande.chiffrage"

@@ -71,10 +71,11 @@ async function contenusPublies(langue: Langue, apercu: boolean): Promise<Partial
   return sortie;
 }
 
-/** Seules les valeurs publiques partent au navigateur. Les documents serveur gardent les mentions complètes. */
+/** Seules les valeurs publiques partent au navigateur. Les documents serveur gardent les mentions complètes. La page du
+ * pass (/q, /p) lit ses rubriques elle-même : les autres pages n'ont pas à les porter. */
 export async function surchargesPubliques(langue: Langue = "FR"): Promise<Partial<Record<CleContenu, Json>>> {
   const valeurs = await contenusPublies(langue, await apercuPermis());
-  return Object.fromEntries(Object.entries(valeurs).map(([cle, v]) => [cle, contenuPublic(cle, v)]));
+  return Object.fromEntries(Object.entries(valeurs).filter(([cle]) => !cle.startsWith("pass-ouidah.")).map(([cle, v]) => [cle, contenuPublic(cle, v)]));
 }
 
 /** Contenu d'une rubrique : la version publiée si elle existe et vaut, sinon le défaut du code. */

@@ -1,6 +1,6 @@
 {
   "_note": "Pages légales (mentions, confidentialité et cookies, CGV), en français, éditables depuis l'admin (à venir) : chaque information de la société a une valeur et un interrupteur « visible » ; une information masquée ou vide disparaît de toutes les pages (ligne de fiche, phrase qui la cite). Sources : RCCM, carte professionnelle APIEx, annonce légale (11-12/06/2026) ; Code du numérique du Bénin (loi 2017-20), art. 328 : capital social et adresse du siège sont des mentions obligatoires ; décret 2023-493 art. 38 : référence de la licence obligatoire. Références : Assets OHT/Pages-legales/recherches/REFERENCES.md. Blocs : p (texte, liens [texte](adresse), {clé} de la société), liste, fiche, tableau, composant.",
-  "miseAJour": "6 novembre 2026",
+  "miseAJour": "27 décembre 2026",
   "societe": {
     "denomination": {
       "libelle": "Dénomination",
@@ -259,6 +259,12 @@
                     "Une empreinte chiffrée de votre adresse IP, jamais l'adresse elle-même",
                     "Limiter les envois automatisés et protéger le service",
                     "La même durée que la demande à laquelle elle est attachée"
+                  ],
+                  [
+                    "Vous prenez votre pass Ouidah avec un QR code",
+                    "Prénom, nom, téléphone, e-mail, pays, langue, support scanné, jours, visites et services que vous choisissez",
+                    "Créer votre pass, vous l'envoyer et vous accueillir en priorité ; vous écrire pour nos événements et nos offres seulement si vous cochez la case",
+                    "3 ans, ou moins si vous demandez l'effacement"
                   ]
                 ]
               }
@@ -285,7 +291,8 @@
               "liste": [
                 "L'équipe de Ouidah Heritage Tour qui prépare votre voyage ou votre commande.",
                 "Nos prestataires techniques, pour ce seul service : Vercel (hébergement du site et, si vous l'acceptez, mesure d'audience, États-Unis), Supabase (base de données), notre messagerie {email}, hébergée par AfriRegister (envoi des e-mails de confirmation, des devis et des billets), la passerelle de paiement que vous choisissez et Groq, Inc. (assistant IA du site, États-Unis).",
-                "Les partenaires de votre séjour (hébergement, transport, guide), pour ce qu'il leur faut seulement : votre nom, vos dates et le nombre de voyageurs."
+                "Les partenaires de votre séjour (hébergement, transport, guide), pour ce qu'il leur faut seulement : votre nom, vos dates et le nombre de voyageurs.",
+                "La Mairie de Ouidah, partenaire du pass Ouidah, pour les informations données en prenant ce pass seulement."
               ]
             },
             {

@@ -29,8 +29,8 @@ async function depot() {
 const jetonSynthetique = "ghp_" + "aB3dE6gH9jK2mN5pQ8sT1vW4yZ7cF0iL3oR6uX9";
 
 test("périmètre code et médias : documents opérateur refusés, routes métier et licences conservées", () => {
-  for (const p of ["README.md", ".env.example", ".githooks/pre-commit", ".github/workflows/verification.yml", "src/app/admins/docs/page.tsx", "src/lib/rapport.ts", "src/lib/polices/OFL.txt", "public/photo.jpg", "supabase/migrations/20261111_emcf_connecteur.sql"]) assert.equal(cheminAutorise(p), true, p);
-  for (const p of ["AGENTS.md", "CLAUDE.local.md", "docs/guide.md", "reprises/fiche.md", ".env.local", "src/.env.production", "public/facture.pdf", "public/rapport.zip", "public/vendor/maplibre-gl-worker.mjs", "public/instagram/photo.jpg", "floorplan/map.json", "node_modules/pkg/index.js", "../hors.ts", "src\\hors.ts"]) assert.equal(cheminAutorise(p), false, p);
+  for (const p of ["README.md", ".env.example", ".githooks/pre-commit", ".github/workflows/verification.yml", "src/app/admins/docs/page.tsx", "src/lib/rapport.ts", "src/lib/polices/OFL.txt", "public/photo.jpg", "public/pass-ouidah/page.js", "public/pass-ouidah/polices/polices.css", "supabase/migrations/20261111_emcf_connecteur.sql"]) assert.equal(cheminAutorise(p), true, p);
+  for (const p of ["AGENTS.md", "CLAUDE.local.md", "docs/guide.md", "reprises/fiche.md", ".env.local", "src/.env.production", "public/facture.pdf", "public/rapport.zip", "public/vendor/maplibre-gl-worker.mjs", "public/instagram/photo.jpg", "public/pass-ouidah/son/pass.txt", "public/pass-ouidah/notes.md", "public/pass-ouidah/img/x.js", "public/autre/page.js", "floorplan/map.json", "node_modules/pkg/index.js", "../hors.ts", "src\\hors.ts"]) assert.equal(cheminAutorise(p), false, p);
 });
 
 test("index sain et exemple vide acceptés, nom de clone libre", async () => {

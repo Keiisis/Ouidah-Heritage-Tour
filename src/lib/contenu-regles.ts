@@ -5,7 +5,7 @@
 // toujours vide (null), liste vide, dictionnaire de fiches. Les fonctions du code ne sont jamais modifiables.
 
 export type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
-export type Motif = "slug" | "lien" | "src" | "couleur" | "date" | "id";
+export type Motif = "slug" | "lien" | "src" | "couleur" | "date" | "id" | "heures";
 export type Forme =
   | { k: "texte"; min: number; max: number; long: boolean; motif?: Motif; jetons?: string[]; traduire?: false; liensFiges?: string[] }
   | { k: "nombre"; entier: boolean; min?: number }
@@ -30,6 +30,8 @@ const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const LIEN = /^(?:\/(?!\/)|#|https?:\/\/|mailto:|tel:)[^\s<>"'`]*$/;
 const COULEUR = /^#[0-9a-f]{6}$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+// « 17h30 », « 10h-12h30, 16h-18h30 »
+const HEURE = "(?:[01]?\\d|2[0-4])h(?:[0-5]\\d)?", HEURES = new RegExp(`^(?:${HEURE}(?:-${HEURE})?(?:, |$))*$`);
 const IMAGE = /\.(?:jpe?g|png|webp|avif|gif)(?:\?.*)?$/i;
 const CONTROLE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 const JETON = /\{[A-Za-z_][A-Za-z_0-9]*\}/g;
@@ -166,6 +168,7 @@ const texteValide = (f: Extract<Forme, { k: "texte" }>, v: string, chemin: strin
   if (f.motif === "id" && !/^[a-z0-9][a-z0-9_-]*$/i.test(v)) return e.push({ chemin, motif: "format" });
   if (f.motif === "couleur" && !COULEUR.test(v)) return e.push({ chemin, motif: "format" });
   if (f.motif === "date" && (!DATE.test(v) || Number.isNaN(Date.parse(`${v}T00:00:00Z`)) || new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) !== v)) return e.push({ chemin, motif: "format" });
+  if (f.motif === "heures" && (!HEURES.test(v) || v.endsWith(", "))) return e.push({ chemin, motif: "format" });
   if (f.motif === "lien" && !lienOk(v)) return e.push({ chemin, motif: "lien" });
   if (f.motif === "src" && !((v.startsWith("/") && !v.startsWith("//") && lienOk(v)) || o.medias.some((p) => v.startsWith(p) && lienOk(v)))) return e.push({ chemin, motif: "image" });
   for (const m of v.matchAll(LIEN_MD)) if (!lienOk(m[1])) return e.push({ chemin, motif: "lien" });

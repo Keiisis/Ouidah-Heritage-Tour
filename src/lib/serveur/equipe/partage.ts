@@ -24,7 +24,7 @@ export const TRANSITIONS_COMPTE: Transitions<EtatProfil> = {
 
 export const LANGUES = ["FR", "EN", "ES", "DE", "PT", "HT", "GCF"] as const;
 export const ROLES = ["agent", "admin"] as const;
-export const DROITS = ["demandes", "liens", "billets", "boutique", "site"] as const;
+export const DROITS = ["demandes", "liens", "billets", "boutique", "site", "pass"] as const;
 export type Langue = (typeof LANGUES)[number];
 export type Droit = (typeof DROITS)[number];
 export type Invitation = { prenom: string; nom: string; email: string; telephone: string | null; langues: Langue[]; role: RoleCompte; droits: Partial<Record<Droit, boolean>> };

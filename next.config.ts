@@ -50,7 +50,13 @@ const nextConfig: NextConfig = {
       // Le rendu statique Next utilise des scripts en ligne. Sans nonce par requête,
       // ne pas prétendre les filtrer : bloquer objets, encadrement et changement de base.
       { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
-    ] }];
+    ] },
+    // Lien personnel d'un pass : son adresse ne part vers aucun autre site (cette règle passe après la générale).
+    { source: "/p/:jeton", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+    // Page du code QR : fichiers servis tels quels (public/). Images, polices et musique un mois ; le reste dix minutes,
+    // puis l'ancienne version pendant que la nouvelle arrive.
+    { source: "/pass-ouidah/:dossier(img|polices|son)/:fichier*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+    { source: "/pass-ouidah/:fichier([^/]+)", headers: [{ key: "Cache-Control", value: "public, max-age=600, stale-while-revalidate=604800" }] }];
   },
   async redirects() {
     return [
@@ -62,6 +68,8 @@ const nextConfig: NextConfig = {
       // la Route des Esclaves n'a pas de fiche lieu : sa fiche est celle du circuit
       { source: "/ouidah/lieux/route-des-esclaves", destination: "/circuits/route-des-esclaves", permanent: false },
       { source: `/:lang(${LANGUES.join("|")})/ouidah/lieux/route-des-esclaves`, destination: "/:lang/circuits/route-des-esclaves", permanent: false },
+      // musique du pass : œuvre protégée absente du dépôt public, lue dans le compartiment « site-sons » une fois en ligne
+      ...(process.env.VERCEL && process.env.SUPABASE_URL ? [{ source: "/pass-ouidah/son/pass.txt", destination: `${process.env.SUPABASE_URL}/storage/v1/object/public/site-sons/pass.txt`, permanent: false }] : []),
       // ancienne adresse /blog?langue=EN (la page /blog est statique et ne lit plus l'adresse sur le serveur) : vers la liste
       // de cette langue, query gardée (?categorie=, ?page=) ; langues = LANGUES_BLOG_SITE de src/content/blog-site.ts sauf FR
       ...["EN", "ES", "DE", "PT", "HT", "GCF"].map((l) => ({

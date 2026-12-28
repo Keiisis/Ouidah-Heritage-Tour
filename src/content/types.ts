@@ -94,8 +94,9 @@ export type Evenement = {
 
 // Section 9 « Conciergerie » : une question par service. « releve » = « categorie/sous_type » de lieux-ouidah.json, compté côté serveur.
 // phrase : la demande telle que /devis la récapitule (« Vous souhaitez la navette aller-retour… »)
-export type OptionConciergerie = { label: string; detail: string | null; releve: string | null; passe?: boolean; phrase?: string };
-export type QuestionConciergerie = { id: string; court: string; nom: string; question: string; moment: string; lead: string | null; leadReleve: string | null; multi?: boolean; objet: NomObjet; photo: Media; cadre?: string; credit: string | null; options: OptionConciergerie[] };
+// id : option repérée par le code (question « fa », cochée aussi depuis /consultation-du-fa)
+export type OptionConciergerie = { id?: string; label: string; detail: string | null; releve: string | null; passe?: boolean; phrase?: string };
+export type QuestionConciergerie = { id: string; court: string; nom: string; question: string; moment: string; lead: string | null; leadReleve: string | null; multi?: boolean; objet: NomObjet; photo: Media; cadre?: string; credit: string | null; lien?: { label: string; href: string }; options: OptionConciergerie[] };
 // Section « Préparer votre voyage » : un thème = un onglet. `vue` : carte du Bénin entier ou resserrée sur la côte ; `source` pour l'admin seulement.
 export type ThemePreparer = { id: string; court: string; objet: NomObjet; vue: "benin" | "cote"; fiche?: "heure"; titre: string; cle: { valeur: string; texte: string }; mot?: boolean; points: string[]; source: string };
 export type Temoignage = { name: string; country: string; quote: string; photo?: Media };

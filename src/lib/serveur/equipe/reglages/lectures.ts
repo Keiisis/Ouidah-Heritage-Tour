@@ -177,7 +177,7 @@ async function moi(s: Session): Promise<Moi | null> {
 }
 
 export async function lireProfilMoi(): Promise<{ moi: Moi; sessions: SessionOuverte[] | null } | null> {
-  const s = await exigerRole("agents");
+  const s = await exigerRole("agents", true);
   if (!s) return null;
   const p = await moi(s);
   if (!p) return null;

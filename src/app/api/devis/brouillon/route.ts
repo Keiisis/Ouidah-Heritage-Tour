@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { lireContenu } from "@/lib/contenu";
 import { jourOuidah } from "@/lib/jours";
+import { LANGUES } from "@/lib/langue";
 import { nettoyer } from "@/lib/demande";
 import { base, baseConfiguree } from "@/lib/serveur/base";
 import { empreinteIp, limiteAtteinte, lireCorps, reponse } from "@/lib/serveur/garde";
@@ -15,11 +16,12 @@ export async function POST(req: Request) {
   if (!baseConfiguree()) return reponse({ erreur: "indisponible" }, 503);
   const corps = await lireCorps(req);
   if (corps === null) return reponse({ erreur: "illisible" }, 400);
-  const [releve, conciergerie, destinations, devisPage, nav, tenReasons, tours] = await Promise.all([
+  const [releve, conciergerie, destinations, devisPage, nav, tenReasons, tours, traductions] = await Promise.all([
     lireContenu("lieux-ouidah"), lireContenu("fr.conciergerie"), lireContenu("fr.destinations"), lireContenu("fr.devisPage"),
     lireContenu("fr.nav"), lireContenu("fr.tenReasons"), lireContenu("fr.tours"),
+    Promise.all(LANGUES.map((l) => lireContenu("fr.conciergerie", l))),
   ]);
-  const d = nettoyer(corps, new Set(releve.lieux.map((l) => `r:${l.slug}`)), jourOuidah(Date.now()), { conciergerie, destinations, devisPage, nav, tenReasons, tours });
+  const d = nettoyer(corps, new Set(releve.lieux.map((l) => `r:${l.slug}`)), jourOuidah(Date.now()), { conciergerie, destinations, devisPage, nav, tenReasons, tours, traductions });
   if (d.piege) return reponse({ erreur: "refus" }, 400);
   const ip = empreinteIp(req);
   if (await limiteAtteinte("demandes", ip, MAX_PAR_HEURE, 60, "&statut=eq.brouillon")) return reponse({ erreur: "limite" }, 429);

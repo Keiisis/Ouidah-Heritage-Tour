@@ -3,6 +3,7 @@
 import { useFormatsSite } from "@/lib/formats-site";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { conciergeIntro as CONCIERGE_INTRO, conciergerie as CONCIERGERIE } from "@/content/fr";
@@ -55,7 +56,7 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
   const choix = reponses[q.id] ?? [];
   const regles = Q.filter((x) => reponses[x.id]?.length).length;
   const demandes = Q.filter((x) => reponses[x.id]?.length && !passe(x, reponses[x.id])).length;
-  const reste = Q.filter((x) => !reponses[x.id]?.length).map((x) => x.court.toLowerCase());
+  const reste = Q.filter((x) => !reponses[x.id]?.length).map((x) => x.court.charAt(0).toLowerCase() + x.court.slice(1));
   const lead = q.lead && q.leadReleve ? q.lead.replace("{n}", String(comptes[q.leadReleve] ?? 0)) : q.lead;
 
   const choisir = (label: string) => {
@@ -85,7 +86,7 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
   const prec = Q[rang - 1], suiv = Q[rang + 1];
 
   return (
-    <section id="conciergerie" aria-labelledby="conciergerie-titre" className="relative bg-white text-abyss lg:grid lg:h-[min(100svh,960px)] lg:min-h-[720px] lg:grid-cols-2">
+    <section id="conciergerie" aria-labelledby="conciergerie-titre" className="relative bg-white text-abyss lg:grid lg:min-h-[max(720px,min(100svh,960px))] lg:grid-cols-2">
       {/* photo du moment, pleine hauteur, et numéro de la question */}
       <div className="relative h-44 overflow-hidden bg-abyss sm:h-64 lg:h-auto">
         <AnimatePresence initial={false}>
@@ -101,13 +102,13 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
         <p className="absolute right-8 bottom-8 hidden max-w-72 text-right text-xs text-white/80 lg:block">{q.photo.alt}</p>
       </div>
 
-      <div className="flex flex-col px-4 pt-5 pb-40 sm:px-10 lg:min-h-0 lg:py-10 lg:pr-16 lg:pl-16 xl:pr-26">
+      <div className="flex flex-col px-4 pt-5 pb-40 sm:px-10 lg:min-h-0 lg:py-10 lg:pr-16 lg:pl-16 xl:pr-26 [@media(min-width:1024px)_and_(max-height:820px)]:py-6">
         <h2 id="conciergerie-titre" className="text-[22px]/[1.15] font-semibold tracking-[-0.02em] lg:text-[28px]/[1.15]">
           {T.title[0]} <span className="text-laterite">{T.title[1]}</span>
         </h2>
 
         <AnimatePresence mode="wait" initial={false}>
-          <motion.fieldset key={q.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease: EASE }} className="mt-4 min-w-0 lg:mt-6">
+          <motion.fieldset key={q.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease: EASE }} className="mt-4 min-w-0 lg:mt-6 [@media(min-width:1024px)_and_(max-height:820px)]:mt-3">
             <legend className="sr-only">{q.nom} {q.question}</legend>
             <p className="flex items-center gap-3 text-sm font-bold text-ink-soft">
               <Objet3D nom={q.objet} taille={60} className="-my-2 shrink-0" />
@@ -117,15 +118,15 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
                 {lead ? ` · ${lead}` : ""}
               </span>
             </p>
-            <h3 className="mt-2.5 font-display text-[34px]/[1.02] font-semibold tracking-[-0.03em] lg:text-[52px]/[1.02]" aria-hidden="true">
+            <h3 className="mt-2.5 font-display text-[34px]/[1.02] font-semibold tracking-[-0.03em] lg:text-[52px]/[1.02] [@media(min-width:1024px)_and_(max-height:820px)]:text-[38px]/[1.04]" aria-hidden="true">
               {q.nom} <span className="text-abyss/60">{q.question}</span>
             </h3>
-            <div className="mt-5 border-t border-abyss/15" role={q.multi ? "group" : "radiogroup"}>
+            <div className="mt-5 border-t border-abyss/15 [@media(min-width:1024px)_and_(max-height:820px)]:mt-3" role={q.multi ? "group" : "radiogroup"}>
               {q.options.map((o) => {
                 const on = choix.includes(o.label);
                 const n = o.releve ? comptes[o.releve] : null;
                 return (
-                  <label key={o.label} className={`grid min-h-14 cursor-pointer grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b px-3 py-1.5 transition-colors duration-150 ${on ? "border-transparent bg-abyss text-white" : "border-abyss/15 hover:bg-abyss/5"}`}>
+                  <label key={o.label} className={`grid min-h-14 [@media(min-width:1024px)_and_(max-height:820px)]:min-h-12 [@media(min-width:1024px)_and_(max-height:820px)]:py-1 cursor-pointer grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b px-3 py-1.5 transition-colors duration-150 ${on ? "border-transparent bg-abyss text-white" : "border-abyss/15 hover:bg-abyss/5"}`}>
                     <input type={q.multi ? "checkbox" : "radio"} name={`conciergerie-${q.id}`} checked={on} onChange={() => choisir(o.label)} className="peer sr-only" />
                     <span className={`grid size-7 place-items-center rounded-full peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-laterite ${on ? "bg-white text-abyss" : "bg-abyss/6"}`} aria-hidden="true">
                       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -141,9 +142,14 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
                 );
               })}
             </div>
-            <p className="mt-2 hidden gap-8 sm:flex">
+            <p className={`mt-2 gap-8 sm:flex ${q.lien ? "flex" : "hidden"}`}>
+              {q.lien ? (
+                <Link href={q.lien.href} className="oht-lien text-[15px]">
+                  {q.lien.label}
+                </Link>
+              ) : null}
               {prec ? (
-                <button type="button" onClick={() => setRang(rang - 1)} className="oht-lien text-[15px] text-ink-soft">
+                <button type="button" onClick={() => setRang(rang - 1)} className="oht-lien hidden text-[15px] text-ink-soft sm:inline-block">
                   {T.retour(prec.court)}
                 </button>
               ) : null}
@@ -157,16 +163,16 @@ export function Concierge({ comptes }: { comptes: Record<string, number> }) {
         </AnimatePresence>
 
         {/* la demande : sur téléphone, barre collée en bas de la section */}
-        <div className="sticky bottom-0 z-10 -mx-4 mt-auto border-t border-abyss/15 bg-white px-4 pt-3 pb-4 sm:-mx-10 sm:px-10 lg:static lg:mx-0 lg:border-0 lg:px-0 lg:pt-5 lg:pb-0">
+        <div className="sticky bottom-0 z-10 -mx-4 mt-auto border-t border-abyss/15 bg-white px-4 pt-3 pb-4 sm:-mx-10 sm:px-10 lg:static lg:mx-0 lg:border-0 lg:px-0 lg:pt-5 lg:pb-0 [@media(min-width:1024px)_and_(max-height:820px)]:pt-3">
           <p className="sr-only">{T.demande}</p>
           <ul className="flex justify-between lg:grid lg:grid-cols-3 lg:border-t lg:border-abyss/15">
             {Q.map((x, i) => {
               const v = reponses[x.id];
               const fait = !!v?.length && !passe(x, v);
               return (
-                <li key={x.id} className="lg:border-b lg:border-abyss/15">
-                  <button type="button" onClick={() => setRang(i)} aria-current={i === rang ? "step" : undefined} className="flex w-full items-center gap-2.5 py-1 text-left lg:py-1.5 lg:pr-3">
-                    <Objet3D nom={x.objet} taille={44} eteint={!fait} className="size-10 lg:size-11" />
+                <li key={x.id} className="lg:border-b lg:border-abyss/15 lg:last:nth-[3n+1]:col-span-3">
+                  <button type="button" onClick={() => setRang(i)} aria-current={i === rang ? "step" : undefined} className="flex w-full items-center gap-2.5 py-1 text-left lg:py-0.5 lg:pr-3">
+                    <Objet3D nom={x.objet} taille={44} eteint={!fait} className="size-9 sm:size-10 lg:size-9" />
                     <span className="hidden min-w-0 lg:block" aria-hidden="true">
                       <span className={`block text-xs font-bold ${i === rang ? "text-laterite" : "text-ink-soft"}`}>{x.court}</span>
                       <span className={`block truncate ${v?.length ? (fait ? "font-display text-[15px] font-semibold" : "text-[13px] font-semibold text-abyss/40") : "text-[13px] font-semibold text-abyss/40"}`}>{v?.length ? v.join(", ") : "—"}</span>

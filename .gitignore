@@ -63,3 +63,6 @@ CLAUDE.local.md
 /docs/
 # Généré par postinstall à partir de la dépendance verrouillée.
 /public/vendor/maplibre-gl-worker.mjs
+
+# musique du pass Ouidah : œuvre protégée, jamais sur le dépôt public (à héberger à part, une fois l’autorisation écrite reçue)
+/public/pass-ouidah/son/
