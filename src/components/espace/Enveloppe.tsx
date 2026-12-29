@@ -30,10 +30,10 @@ export function Enveloppe({ children }: { role: Role; session: Session; actif: s
 
 function CoqueSession({ role, session, minute, children }: { role: Role; session: Session; minute: number; children: ReactNode }) {
   const initiales = `${session.prenom[0] ?? ""}${session.nom[0] ?? ""}`.toUpperCase();
-  // « Blog », « Articles de la boutique » et « Pass Ouidah » n'apparaissent dans le menu d'un agent qu'avec leur droit (la page le
-  // revérifie : SansDroit sinon) ; un compte partenaire ne voit que les pass et son profil
+  // « Blog », « Articles de la boutique », « Pass Ouidah » et « Photos » n'apparaissent dans le menu d'un agent qu'avec leur droit
+  // (la page le revérifie : SansDroit sinon) ; un compte partenaire ne voit que les pass, les photos et son profil
   const partenaire = comptePartenaire(session), droits = droitsEffectifs(session.droits);
-  const masquee = (id: string) => role === "agents" && session.role !== "admin" && ((partenaire && id !== "pass" && id !== "profil") || (id === "blog" && !droits.site) || (id === "boutique" && !droits.boutique) || (id === "pass" && !droits.pass));
+  const masquee = (id: string) => role === "agents" && session.role !== "admin" && ((partenaire && id !== "pass" && id !== "photos" && id !== "profil") || (id === "blog" && !droits.site) || (id === "boutique" && !droits.boutique) || ((id === "pass" || id === "photos") && !droits.pass));
   return (
     <Cadre role={role} theme={session.theme === "sombre" ? "sombre" : "clair"} minute={minute}>
       <NavCadre

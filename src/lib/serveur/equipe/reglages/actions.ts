@@ -33,7 +33,7 @@ import { lireImage, lireMaintenance, lireMentions, lireModeEco, lireMotDePasse, 
 // seulement, jamais un identifiant de compte lu du navigateur. Chaque écriture va au journal (objet touché, jamais une clé,
 // un mot de passe ni le texte saisi). refresh() renvoie l'écran à jour dans la même réponse.
 
-export type RefusReg = "refuse" | "admin" | "champs" | "panne" | "cles" | "cle" | "smtp" | "envoi" | "trop_tot" | "ancien" | "verrou" | "image" | "message" | "courant" | "introuvable" | "taux_perime" | "sel" | "plein" | "vide";
+export type RefusReg = "refuse" | "admin" | "champs" | "panne" | "cles" | "cle" | "smtp" | "envoi" | "trop_tot" | "ancien" | "verrou" | "image" | "message" | "courant" | "introuvable" | "taux_perime" | "sel" | "plein" | "vide" | "photo_oht" | "photo_etat" | "photo_absente" | "photo_image" | "photos_fermees";
 export type RetourReg = { ok: true; n?: number } | { erreur: RefusReg; champs?: string[] };
 
 const maintenant = () => new Date().toISOString();

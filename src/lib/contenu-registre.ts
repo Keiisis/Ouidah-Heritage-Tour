@@ -2,12 +2,14 @@ import "server-only";
 import * as assistantSite from "@/content/assistant-site";
 import * as boutique from "@/content/boutique";
 import { copiesBlog } from "@/content/blog-site";
+import { textesCourriels } from "@/content/courriels-galerie";
 import * as credits from "@/content/credits-photos";
 import { copiesDocuments } from "@/content/documents";
 import { copiesPayer } from "@/content/espace-finances";
 import * as ficheCircuit from "@/content/fiche-circuit";
 import * as ficheLieu from "@/content/fiche-lieu";
 import * as fr from "@/content/fr";
+import { textesGalerie } from "@/content/galerie";
 import * as histoire from "@/content/histoire";
 import * as introuvable from "@/content/introuvable";
 import legal from "@/content/legal.json";
@@ -116,6 +118,8 @@ export const REGISTRE = {
   "suivi.signer": e(suivi.signer, "traductions"),
   "documents.copiesDocuments": e(copiesDocuments, "traductions"),
   "pass-ouidah.textesPass": e(pass.textesPass, "traductions", "/q/site"),
+  "galerie.textesGalerie": e(textesGalerie, "traductions", "/galerie"),
+  "courriels-galerie.textesCourriels": e(textesCourriels, "traductions", "/galerie"),
   "espace-finances.copiesPayer": e(copiesPayer, "traductions"),
   "assistant-site.assistantSite": e(assistantSite.assistantSite, "traductions"),
   "assistant-site.NOMS_LANGUES": e(assistantSite.NOMS_LANGUES, "traductions"),

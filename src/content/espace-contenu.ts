@@ -170,6 +170,8 @@ export const contenu = {
     "pass-ouidah.passProgramme": "Pass Ouidah (QR code) : programme des Vodun Days",
     "pass-ouidah.passReglages": "Pass Ouidah (QR code) : année, musique, liens",
     "pass-ouidah.textesPass": "Pass Ouidah (QR code) : textes de la page et de l’e-mail (7 langues)",
+    "galerie.textesGalerie": "Galerie de photos « Ouidah vue par vous » : textes de la page (7 langues)",
+    "courriels-galerie.textesCourriels": "Galerie de photos : e-mails « en ligne » et « image du jour » (7 langues)",
     "histoire.histoireOuverture": "Ouverture",
     "histoire.histoireChapitres": "Chapitres",
     "histoire.histoireFinale": "Fin de la page",
@@ -260,6 +262,8 @@ export const contenu = {
     voirServices: "Porte des services", barre: "Barre du bas", services: "Services", visites: "Visites", voyage: "Voyage", menu: "Menu : nom lu à voix haute", autre: "Pass pour une autre personne",
     courriel: "E-mail du pass", sujet: "Objet", avant: "Titre : début", trait: "Titre : mots soulignés", bouton: "Bouton", raison: "Pourquoi la personne reçoit l’e-mail", jour1: "Jour 1", jour2: "Jour 2",
     jour3: "Jour 3", jour4: "Jour 4", jour5: "Jour 5", jour6: "Jour 6", jour7: "Jour 7", jour8: "Jour 8",
+    // e-mails de la galerie de photos
+    enLigne: "Photo en ligne", imageDatee: "Image d’un jour passé", textes: "Paragraphes",
   } as Record<string, string>,
   paires: { coords: ["Latitude", "Longitude"], origin: ["Longitude", "Latitude"], dates: ["Du", "Au"] } as Record<string, [string, string]>,
 };

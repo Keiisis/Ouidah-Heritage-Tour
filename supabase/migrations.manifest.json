@@ -273,6 +273,7 @@
     {
       "fichier": "20261228_pass_ouidah.sql",
       "sha256": "6075cedd957ee6c256b5e707d86d6838931cb51ca25244913a2b18c60dec5557"
-    }
+    },
+    { "fichier": "20261229_galerie_photos.sql", "sha256": "60f90e028dced13cb1bd2fe3f33891e85761c3303859c4c27e2800a78a1c525a" }
   ]
 }

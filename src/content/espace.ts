@@ -37,6 +37,7 @@ export const GROUPES: Record<Role, Groupe[]> = {
       ["rendez-vous", "Rendez-vous", "calendrier", "Créneaux disponibles|Rendez-vous réservés par les visiteurs"],
       ["billets", "Contrôle des billets", "billet", "Code QR en plein écran sur téléphone|Saisie du code à la main|Hors ligne toléré"],
       ["pass", "Pass Ouidah", "qr", "Personnes qui ont pris leur pass avec un QR code|Accueil prioritaire|Avec le droit « pass » seulement"],
+      ["photos", "Photos", "image", "Photos des visiteurs à regarder avant leur mise en ligne|Image du jour, banque de photos|Avec le droit « pass » seulement"],
       ["commandes", "Commandes boutique", "sac", "À préparer ou à remettre"],
       ["boutique", "Articles de la boutique", "sac", "Ajouter, modifier, publier|Photos, prix, stock"],
     ]],
@@ -69,6 +70,7 @@ export const GROUPES: Record<Role, Groupe[]> = {
       ["demandes", "Demandes et dossiers", "plateau", "Toutes les demandes|Attribution à un agent"],
       ["reservations", "Réservations et billets", "billet", "Événements OHT|Places et participants"],
       ["pass", "Pass Ouidah", "qr", "Personnes qui ont pris leur pass avec un QR code|D’où viennent les pass|Export des contacts"],
+      ["photos", "Photos", "image", "Photos des visiteurs à regarder avant leur mise en ligne|Image du jour|Banque de photos pour la communication"],
       ["devis", "Devis", "document", "Tous les devis, par agent et par état"],
     ]],
     ["Finances", [
@@ -161,7 +163,7 @@ export const espace = {
     agents: [["accueil", "Aujourd’hui"], ["demandes", "Demandes"], ["billets", "Billets"], ["courrier", "E-mail"]],
     admins: [["accueil", "Accueil"], ["equipe", "Équipe"], ["finances", "Finances"], ["securite", "Sécurité"]],
   } satisfies Record<Role, [string, string][]>,
-  basPartenaire: [["pass", "Pass"], ["profil", "Profil"]] as [string, string][],
+  basPartenaire: [["pass", "Pass"], ["photos", "Photos"], ["profil", "Profil"]] as [string, string][],
   partenaire: "Mairie de Ouidah",
   theme: { clair: "Mode clair", sombre: "Mode sombre" },
   deconnexion: "Se déconnecter",
@@ -360,7 +362,7 @@ export const espace = {
       resume: "Quelques champs sont à compléter.",
     },
     // [identifiant gardé dans equipe_profils.droits, libellé, coché d'avance]
-    droits: [["demandes", "Demandes et devis", true], ["liens", "Liens de paiement", true], ["billets", "Contrôle des billets", true], ["boutique", "Boutique : articles et commandes", false], ["site", "Proposer des modifications du site (validées par vous)", false], ["pass", "Pass Ouidah : accueil et contacts (seul droit coché : compte de la Mairie)", false]] as [string, string, boolean][],
+    droits: [["demandes", "Demandes et devis", true], ["liens", "Liens de paiement", true], ["billets", "Contrôle des billets", true], ["boutique", "Boutique : articles et commandes", false], ["site", "Proposer des modifications du site (validées par vous)", false], ["pass", "Pass Ouidah et photos de la galerie : accueil, contacts, validation (seul droit coché : compte de la Mairie)", false]] as [string, string, boolean][],
     annonces: {
       invite: (qui: string) => `Invitation envoyée à ${qui}.`,
       suspendu: (qui: string) => `Compte de ${qui} suspendu : plus aucune connexion possible.`,

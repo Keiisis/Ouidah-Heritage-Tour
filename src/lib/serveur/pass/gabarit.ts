@@ -51,6 +51,7 @@ export const GABARIT = `<!doctype html>
 
   <form class="etape" data-etape="nom" hidden novalidate aria-labelledby="t-nom">
     <h2 id="t-nom" tabindex="-1" data-t="qNom"></h2>
+    <p id="p-nom" data-t="photos.signe" hidden></p>
     <div class="deux">
       <div class="champ"><label for="prenom" data-t="prenom"></label><input id="prenom" name="prenom" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="60" required aria-describedby="e-prenom"><p class="err" id="e-prenom" role="alert"></p></div>
       <div class="champ"><label for="nom" data-t="nom"></label><input id="nom" name="nom" autocomplete="family-name" autocapitalize="words" enterkeyhint="go" maxlength="60" required aria-describedby="e-nom"><p class="err" id="e-nom" role="alert"></p></div>
@@ -101,6 +102,11 @@ export const GABARIT = `<!doctype html>
         <div id="jour"></div>
       </div>
     </section>
+
+    <section class="plein circuit" id="photos" data-photo="mosaique" aria-labelledby="t-photos"><div class="bloc">
+      <h2 id="t-photos" data-t="photos.titre"></h2><p data-t="photos.texte"></p>
+      <div><a class="btn clair" href="/galerie" data-page="/galerie"><span class="pilule" data-t="photos.ajouter"></span><span class="pastille" data-i="fleche"></span></a></div>
+    </div></section>
 
     <section class="fa" id="fa" aria-labelledby="t-fa">
       <div class="fa-scene"><img src="/pass-ouidah/img/fa-plateau.webp" width="900" height="702" alt="" data-alt="fa.alt" loading="lazy" draggable="false"></div>

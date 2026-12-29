@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lireContenu("fr.tours"), lireContenu("fr.FICHES_LIEU"), lireCatalogue(), lireContenu("fr.equipe"), lireContenu("site.seo"),
   ]);
   const origine = origineSite();
-  const chemins = ["/", "/devis", "/ouidah/histoire", "/consultation-du-fa", "/mentions-legales", "/conditions-generales-de-vente", "/politique-de-confidentialite", "/rendez-vous", "/partenaires",
+  const chemins = ["/", "/devis", "/ouidah/histoire", "/consultation-du-fa", "/galerie", "/mentions-legales", "/conditions-generales-de-vente", "/politique-de-confidentialite", "/rendez-vous", "/partenaires",
     ...(equipe.some(m => m.portrait) ? ["/a-propos"] : []),
     ...circuits.filter(c => !c.draft && c.duration !== null).map(c => `/circuits/${c.slug}`),
     ...Object.keys(lieux).map(slug => `/ouidah/lieux/${slug}`),

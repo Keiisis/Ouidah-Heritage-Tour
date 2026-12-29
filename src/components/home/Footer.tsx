@@ -42,6 +42,7 @@ export function Footer({ year, blog }: { year: number; blog: boolean }) {
   const [ciel, setCiel] = useState<Ciel | null>(null);
   const [photo, setPhoto] = useState<number | null>(null);
   const [visible, setVisible] = useState(false);
+  const [proche, setProche] = useState(false); // les photos se chargent quand le pied de page approche, jamais avant
   const [reglages, setReglages] = useState(false);
   const [devise, setDevise, devises] = useDevise();
   const wa = whatsappHref(nav.whatsapp.number, nav.whatsapp.message);
@@ -66,8 +67,17 @@ export function Footer({ year, blog }: { year: number; blog: boolean }) {
     const el = zone.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 });
+    const approche = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      setProche(true);
+      approche.disconnect();
+    }, { rootMargin: "300px" });
     io.observe(el);
-    return () => io.disconnect();
+    approche.observe(el);
+    return () => {
+      io.disconnect();
+      approche.disconnect();
+    };
   }, []);
   useEffect(() => {
     if (!visible || reduit) return;
@@ -116,7 +126,7 @@ export function Footer({ year, blog }: { year: number; blog: boolean }) {
   return (
     <footer ref={zone} className="relative isolate overflow-hidden bg-abyss text-white/94" data-framer-name="Footer · Verre sur Ouidah">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[26rem] md:h-full">
-        {T.photos.map((p, i) => (
+        {proche && T.photos.map((p, i) => (
           <Image
             key={p.src}
             src={p.src}

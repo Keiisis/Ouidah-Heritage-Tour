@@ -32,9 +32,15 @@ export const reglages = {
     reseau: "Le serveur n’a pas répondu. Vérifiez la connexion, puis réessayez.",
     plein: "La liste compte déjà le maximum d’adresses : retirez-en une d’abord.",
     vide: "Aucun destinataire : ajoutez une adresse, ou posez EMAIL_OHT sur le serveur.",
+    photo_oht: "Ouidah Heritage Tour a déjà décidé de cette photo : la décision lui revient.",
+    photo_etat: "Cette photo a changé entre-temps. Rechargez l’écran.",
+    photo_absente: "Le fichier n’est pas arrivé. Renvoyez cette photo.",
+    photo_image: "Ce fichier n’est pas une photo lisible (JPEG, PNG ou WebP, 15 Mo au plus).",
+    photos_fermees: "Le stockage des photos n’est pas encore ouvert sur le serveur (variables R2).",
   } as Record<string, string>,
   // champs à corriger (nom du champ renvoyé par le serveur → libellé)
   champs: {
+    jour: "Jour : une date valable.",
     avis_adresse: "Adresse e-mail non valable ou déjà dans la liste.",
     raison_sociale: "Raison sociale : 120 caractères au plus.",
     forme: "Forme juridique : 80 caractères au plus.",
@@ -213,7 +219,7 @@ export const reglages = {
     modeles: {
       "auto-billets": "Billets payés", "auto-demande": "Demande reçue", "auto-devis-pret": "Devis prêt", "auto-boutique": "Commande reçue", "auto-lettre": "Inscription à la lettre",
       "auto-code": "Code de connexion", "auto-relance": "Relance de facture", "auto-rdv": "Rendez-vous confirmé", "auto-rdv-annule": "Rendez-vous annulé", "auto-recu": "Paiement reçu",
-      "auto-signature": "Devis signé", "auto-assistant": "Message transmis à l’équipe", "auto-lien": "Lien de paiement", "auto-pass": "Pass Ouidah", donnees: "Accès à mes données", facture: "Facture",
+      "auto-signature": "Devis signé", "auto-assistant": "Message transmis à l’équipe", "auto-lien": "Lien de paiement", "auto-pass": "Pass Ouidah", "auto-galerie": "Photo de la galerie", donnees: "Accès à mes données", facture: "Facture",
       "avis-demande": "Avis : nouvelle demande", "avis-commande": "Avis : nouvelle commande", "avis-paiement": "Avis : paiement reçu", "avis-signature": "Avis : devis signé", "avis-rdv": "Avis : rendez-vous",
       "avis-assistant": "Avis : conversation sans agent", "avis-relance": "Avis : relance envoyée", "avis-test": "Avis de test", "copie-envoyes": "Copie dans « Envoyés »", autre: "Autre e-mail",
     } as Record<string, string>,

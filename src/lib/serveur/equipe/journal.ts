@@ -19,6 +19,8 @@ type Action =
   | "modele.enregistre" | "modele.retire" | "modele.test"
   | "lettre.brouillon" | "lettre.test" | "lettre.envoi"
   | "pass.accueil" | "pass.export"
+  // galerie de photos : details.cible = la photo, details.etape = le jour choisi pour l'image, details.nombre = lignes exportées
+  | "photo.publication" | "photo.refus" | "photo.retrait" | "photo.garde" | "photo.image" | "photo.depot" | "photo.original" | "photo.export"
   // terrain (lot L5) : details.reservation = la réservation du billet, details.nombre = son rang, details.motif = le refus ;
   // details.commande = la commande boutique, details.etape = son nouvel état
   | "billet.entree" | "billet.refus" | "commande.statut" | "commande.chiffrage"

@@ -157,7 +157,7 @@ export const TABLES: Record<string, string> = {
   liens_paiement: "cree_le,id", paiements_manuels: "cree_le,id", depenses: "cree_le,id", finances_justificatifs: "cree_le,id", finances_clotures: "mois",
   grille_tarifaire: "cree_le,id", reglages_paiement: "id", passerelles_paiement: "nom", reservations: "cree_le,id", billets_entrees: "id",
   boutique_commandes: "cree_le,id", boutique_produits: "cree_le,id", boutique_categories: "slug", boutique_matieres: "slug",
-  abonnes_lettre: "cree_le,id", passes: "cree_le,id", lettre_numeros: "cree_le,id", lettre_envois: "id", courriels_envoyes: "cree_le,id", modeles_courriels: "cree_le,id",
+  abonnes_lettre: "cree_le,id", passes: "cree_le,id", photos: "cree_le,id", lettre_numeros: "cree_le,id", lettre_envois: "id", courriels_envoyes: "cree_le,id", modeles_courriels: "cree_le,id",
   notifications: "cree_le,id", documents: "cree_le,id", equipe_profils: "cree_le,id", equipe_journal: "id",
   ip_bloquees: "cree_le,id", registre_traitements: "cree_le,id", donnees_demandes: "cree_le,id", donnees_incidents: "cree_le,id",
   // lots « pilotage » et « reglages » (vague 2)

@@ -6,6 +6,7 @@ import { avis, ligne } from "../courriels/avis";
 import { boutons, courriel, entete, paragraphes, titre } from "../courriels/gabarit";
 import { hmac, nouveauJeton, jetonValide, selConfigure, sha256 } from "../equipe/outils";
 import { effacerObjets } from "../equipe/pilotage/stockage";
+import { viderFichiers } from "../galerie/effacement";
 import { empreinteIp, limiteAtteinte, lireCorps, reponse } from "../garde";
 import { origineSite } from "../paiement/outils";
 import { langueService, lireCandidature, lireContact, lireEmail, objet, UUID_SERVICE } from "./regles";
@@ -95,6 +96,7 @@ async function effacerParAcces(req: Request, jeton: string, langue: ReturnType<t
   const x = (await r.json()) as { deja?: boolean; id?: string; efface?: Compte; garde?: Compte; chemins?: string[] };
   if (x.deja || !x.id) return reponse({ ok: true, deja: true }, 200);
   const garde = somme(x.garde ?? {}) > 0, fichiers = await effacerObjets(x.chemins ?? []);
+  if (!(await viderFichiers())) console.error("effacement: photos encore à retirer du stockage, reprises à la purge du jour", x.id);
   const origine = origineSite(req), T = (await lireContenu("services.copiesServices"))[langue];
   if (origine && courrielConfigure()) {
     const texte = [T.effacementFait, garde ? T.effacementGarde : T.effacementRien];

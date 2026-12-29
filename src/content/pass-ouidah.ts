@@ -1035,7 +1035,7 @@ export const textesPass = {
     tel: "WhatsApp ou telefone",
     email: "E-mail",
     suite: "Avisar-me dos próximos eventos e das ofertas",
-    legal: "A Ouidah Heritage Tour e a Prefeitura de Ouidah guardam estes dados para criar o seu passe e responder.",
+    legal: "A Ouidah Heritage Tour e a Câmara Municipal de Ouidah guardam estes dados para criar o seu passe e responder.",
     conf: "Privacidade",
     ePrenom: "Falta o seu nome.",
     eNom: "Falta o seu apelido.",
