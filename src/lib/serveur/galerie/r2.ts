@@ -28,7 +28,8 @@ export function signer({ methode, url, date, expire, entetes = {}, acces }: Adre
 }
 
 function reglages() {
-  const { R2_COMPTE: compte, R2_CLE: cle, R2_SECRET: secret, R2_SEAU: seau, R2_POINT: point } = process.env;
+  // une espace collée avec la clé suffirait à faire refuser toutes les signatures
+  const [compte, cle, secret, seau, point] = ["R2_COMPTE", "R2_CLE", "R2_SECRET", "R2_SEAU", "R2_POINT"].map((n) => process.env[n]?.trim());
   if (!cle || !secret || !seau || !(compte || point)) return null;
   return { acces: { cle, secret, region: "auto" }, racine: `${point || `https://${compte}.r2.cloudflarestorage.com`}/${seau}` };
 }
@@ -55,7 +56,10 @@ export async function lireFichier(fichier: string, max: number): Promise<Buffer 
   try {
     const r = await fetch(adresse("GET", fichier) ?? "", { cache: "no-store" });
     if (r.status === 404) return "absent";
-    if (!r.ok) return null;
+    if (!r.ok) {
+      console.error("r2: lecture refusée", r.status, /<Code>(\w+)/.exec(await r.text())?.[1]); // SignatureDoesNotMatch, AccessDenied, NoSuchBucket…
+      return null;
+    }
     if (Number(r.headers.get("content-length")) > max) { await r.body?.cancel(); return "absent"; }
     const b = Buffer.from(await r.arrayBuffer());
     return b.length <= max ? b : "absent";
